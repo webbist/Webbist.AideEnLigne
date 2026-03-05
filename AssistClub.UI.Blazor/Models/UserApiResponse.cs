@@ -28,7 +28,7 @@ public class UserApiResponse
     /// <summary>
     /// Gets or sets the URL of the user's profile photo, if available.
     /// </summary>
-    public string? Photo { get; set; }
+    public string Photo { get; set; }
     
     /// <summary>
     /// Gets or sets the club to which the user is affiliated.

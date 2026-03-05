@@ -5,7 +5,7 @@ namespace AssistClub.UI.Blazor.DataAnnotations;
 
 public class HtmlRequiredAttribute : ValidationAttribute
 {
-    public override bool IsValid(object? value)
+    public override bool IsValid(object value)
     {
         var html = value as string;
         if (string.IsNullOrWhiteSpace(html)) return false;

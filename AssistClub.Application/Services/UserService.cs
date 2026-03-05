@@ -1,6 +1,7 @@
 using AssistClub.Application.DTOs;
 using AssistClub.Application.Interfaces;
-using Domain.Entities;
+using Webbist.AideEnLigne.Data;
+using Webbist.AideEnLigne.Data.Repositories;
 
 namespace AssistClub.Application.Services;
 
@@ -14,7 +15,7 @@ public class UserService(IUserRepository userRepository) : IUserService
     /// <returns>
     /// A <see cref="UserResponseDto"/> containing user details if found; otherwise, <c>null</c>.
     /// </returns>
-    public async Task<UserResponseDto?> GetUserByEmailAsync(string email)
+    public async Task<UserResponseDto> GetUserByEmailAsync(string email)
     {
         var user = await userRepository.GetUserByEmailAsync(email);
         if (user != null)
@@ -50,7 +51,7 @@ public class UserService(IUserRepository userRepository) : IUserService
             Microsite = user.Microsite,
             Role = user.Role.ToString().ToLower()
         };
-        
+
         var createdUser = await userRepository.CreateUserAsync(newUser);
 
         return new UserResponseDto
@@ -65,7 +66,7 @@ public class UserService(IUserRepository userRepository) : IUserService
             Role = createdUser.Role
         };
     }
-    
+
     /// <summary>
     /// Retrieves a user by their ID.
     /// </summary>
@@ -73,7 +74,7 @@ public class UserService(IUserRepository userRepository) : IUserService
     /// <returns>
     /// A <see cref="UserResponseDto"/> containing user details if found; otherwise, <c>null</c>.
     /// </returns>
-    public async Task<UserResponseDto?> GetUserByIdAsync(Guid id)
+    public async Task<UserResponseDto> GetUserByIdAsync(Guid id)
     {
         var user = await userRepository.GetUserByIdAsync(id);
         if (user != null)
@@ -90,7 +91,7 @@ public class UserService(IUserRepository userRepository) : IUserService
             };
         return null;
     }
-    
+
     /// <summary>
     /// Retrieves the notification preferences for a user by their ID.
     /// </summary>
@@ -98,7 +99,7 @@ public class UserService(IUserRepository userRepository) : IUserService
     /// <returns>
     /// A <see cref="NotificationPreferenceRequest"/> containing the user's notification preferences if found; otherwise, <c>null</c>.
     /// </returns>
-    public async Task<NotificationPreferenceRequest?> GetUserNotificationPreferencesAsync(Guid userId)
+    public async Task<NotificationPreferenceRequest> GetUserNotificationPreferencesAsync(Guid userId)
     {
         var preferences = await userRepository.GetUserNotificationPreferencesAsync(userId);
         if (preferences != null)
@@ -136,7 +137,7 @@ public class UserService(IUserRepository userRepository) : IUserService
             NotifyOnQuestionIrelatedModifiedByAuthor = preferences.NotifyOnQuestionIrelatedModifiedByAuthor,
             NotifyOnNewAnswerInQuestionIrelated = preferences.NotifyOnNewAnswerInQuestionIrelated
         };
-        
+
         return await userRepository.UpdateNotificationPreferencesAsync(updatedPreferences);
     }
 }

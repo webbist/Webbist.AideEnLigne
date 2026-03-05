@@ -62,7 +62,7 @@ else
     [Parameter] public IEnumerable<QuestionApiResponse> UserQuestions { get; set; } = new List<QuestionApiResponse>();
     [Parameter] public IEnumerable<AnswerApiResponse> UserAnswers { get; set; } = new List<AnswerApiResponse>();
     
-    private IEnumerable<QuestionApiResponse>? _questions;
+    private IEnumerable<QuestionApiResponse> _questions;
     
     protected override Task OnInitializedAsync()
     {

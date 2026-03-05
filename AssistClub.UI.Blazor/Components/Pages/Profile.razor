@@ -101,9 +101,9 @@
 
 @code {
     [Parameter] public Guid UserId { get; set; }
-    private UserViewModel? _user;
-    private IEnumerable<QuestionApiResponse>? _questions;
-    private IEnumerable<AnswerApiResponse>? _answers;
+    private UserViewModel _user;
+    private IEnumerable<QuestionApiResponse> _questions;
+    private IEnumerable<AnswerApiResponse> _answers;
     
     protected override async Task OnInitializedAsync()
     {

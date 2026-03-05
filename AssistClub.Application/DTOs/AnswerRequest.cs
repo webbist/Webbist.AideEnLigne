@@ -31,5 +31,5 @@ public class AnswerRequest
     /// <summary>
     /// Gets or sets the name of the uploaded attachment file.
     /// </summary>
-    public string? AttachmentName { get; set; }
+    public string AttachmentName { get; set; }
 }

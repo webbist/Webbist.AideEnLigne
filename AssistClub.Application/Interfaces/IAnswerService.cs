@@ -1,5 +1,5 @@
 using AssistClub.Application.DTOs;
-using Domain.Enums;
+using Webbist.AideEnLigne.Data;
 
 namespace AssistClub.Application.Interfaces;
 
@@ -26,7 +26,7 @@ public interface IAnswerService
     /// Thrown if the answer content exceeds <see cref="AnswerRequest.ContentMaxLength"/> characters.
     /// </exception>
     Task<AnswerResponse> CreateAnswerAsync(AnswerRequest answerRequest);
-    
+
     /// <summary>
     /// Retrieves all answers in the system, including user information.
     /// </summary>
@@ -35,7 +35,7 @@ public interface IAnswerService
     /// An <see cref="IQueryable{T}"/> of <see cref="AnswerResponse"/> containing the answers.
     /// </returns>
     Task<IQueryable<AnswerResponse>> GetAnswersAsync(Guid userId);
-    
+
     /// <summary>
     /// Updates the status of an answer and the associated question status.
     /// </summary>
@@ -45,7 +45,7 @@ public interface IAnswerService
     /// Returns <c>true</c> if the update was successful; otherwise, <c>false</c>.
     /// </returns>
     Task<bool> UpdateAnswerStatusAsync(Guid id, AnswerStatus newStatus);
-    
+
     /// <summary>
     /// Updates an existing answer in the database.
     /// </summary>

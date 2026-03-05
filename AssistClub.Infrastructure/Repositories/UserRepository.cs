@@ -13,11 +13,9 @@
 // You should have received a copy of the GNU General Public License
 // along with this program; if not, see <https://www.gnu.org/licenses/old-licenses/gpl-2.0.html>.
 
-using AssistClub.Application.Interfaces;
-using Domain.Entities;
-using Domain.Enums;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
+using Webbist.AideEnLigne.Data;
 
 namespace Webbist.AideEnLigne.Data.Repositories
 {
@@ -35,7 +33,7 @@ namespace Webbist.AideEnLigne.Data.Repositories
         /// <exception cref="InvalidOperationException">
         /// Thrown if multiple users are found with the same email address.
         /// </exception>
-        public async Task<User?> GetUserByEmailAsync(string email)
+        public async Task<User> GetUserByEmailAsync(string email)
         {
             string normalizedEmail = email.Trim().ToLower();
             try
@@ -104,7 +102,7 @@ namespace Webbist.AideEnLigne.Data.Repositories
         /// <exception cref="InvalidOperationException">
         /// Thrown if multiple users are found with the same ID.
         /// </exception>
-        public async Task<User?> GetUserByIdAsync(Guid id)
+        public async Task<User> GetUserByIdAsync(Guid id)
         {
             try
             {
@@ -248,7 +246,7 @@ namespace Webbist.AideEnLigne.Data.Repositories
         /// <exception cref="InvalidOperationException">
         /// Thrown if multiple notification preferences are found for the user.
         /// </exception>
-        public async Task<NotificationPreference?> GetUserNotificationPreferencesAsync(Guid userId)
+        public async Task<NotificationPreference> GetUserNotificationPreferencesAsync(Guid userId)
         {
             try
             {

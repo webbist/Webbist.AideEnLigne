@@ -1,12 +1,12 @@
 using AssistClub.Application.DTOs;
 using AssistClub.Application.Interfaces;
-using Domain.Entities;
-using Domain.Enums;
+using Webbist.AideEnLigne.Data;
+using Webbist.AideEnLigne.Data.Repositories;
 
 namespace AssistClub.Application.Services;
 
 /// <inheritdoc/>
-public class AnswerService(IAnswerRepository answerRepository, Notification notification): IAnswerService
+public class AnswerService(IAnswerRepository answerRepository, Notification notification) : IAnswerService
 {
     /// <summary>
     /// Creates a new answer in the system.
@@ -26,7 +26,7 @@ public class AnswerService(IAnswerRepository answerRepository, Notification noti
         {
             throw new ArgumentException($"Answer content exceeds the maximum character limit of {AnswerRequest.ContentMaxLength}.");
         }
-        
+
         var answer = new Answer
         {
             Id = Guid.NewGuid(),
@@ -37,11 +37,11 @@ public class AnswerService(IAnswerRepository answerRepository, Notification noti
             CreatedAt = DateTime.UtcNow,
             AttachmentName = answerRequest.AttachmentName
         };
-        
+
         var createdAnswer = await answerRepository.CreateAnswerAsync(answer);
-        
+
         await notification.SendEmailOnNewAnswer(createdAnswer);
-        
+
         return new AnswerResponse
         {
             Id = createdAnswer.Id,
@@ -73,39 +73,39 @@ public class AnswerService(IAnswerRepository answerRepository, Notification noti
     {
         var answers = await answerRepository.GetAnswers();
         return answers.Select(a => new AnswerResponse
+        {
+            Id = a.Id,
+            Question = new QuestionResponseDto
             {
-                Id = a.Id,
-                Question = new QuestionResponseDto
-                {
-                    Id = a.Question.Id,
-                    User = new UserResponseDto
-                    {
-                        Id = a.Question.User.Id
-                    },
-                    Title = a.Question.Title,
-                    CreatedAt = a.Question.CreatedAt,
-                    UpdatedAt = a.Question.UpdatedAt,
-                    Visibility = a.Question.Visibility,
-                    Status = a.Question.Status,
-                },
+                Id = a.Question.Id,
                 User = new UserResponseDto
                 {
-                    Id = a.User.Id,
-                    Firstname = a.User.Firstname,
-                    Lastname = a.User.Lastname,
-                    Email = a.User.Email,
-                    Photo = a.User.Photo,
-                    Club = a.User.Club,
-                    Microsite = a.User.Microsite
+                    Id = a.Question.User.Id
                 },
-                Content = a.Content,
-                Status = a.Status,
-                CreatedAt = a.CreatedAt,
-                UpdatedAt = a.UpdatedAt,
-                AttachmentName = a.AttachmentName,
-                VoteCount = a.AnswerVotes.Count,
-                HasVoted = a.AnswerVotes.Any(v => v.UserId == userId)
-            }
+                Title = a.Question.Title,
+                CreatedAt = a.Question.CreatedAt,
+                UpdatedAt = a.Question.UpdatedAt,
+                Visibility = a.Question.Visibility,
+                Status = a.Question.Status,
+            },
+            User = new UserResponseDto
+            {
+                Id = a.User.Id,
+                Firstname = a.User.Firstname,
+                Lastname = a.User.Lastname,
+                Email = a.User.Email,
+                Photo = a.User.Photo,
+                Club = a.User.Club,
+                Microsite = a.User.Microsite
+            },
+            Content = a.Content,
+            Status = a.Status,
+            CreatedAt = a.CreatedAt,
+            UpdatedAt = a.UpdatedAt,
+            AttachmentName = a.AttachmentName,
+            VoteCount = a.AnswerVotes.Count,
+            HasVoted = a.AnswerVotes.Any(v => v.UserId == userId)
+        }
         ).AsQueryable();
     }
 

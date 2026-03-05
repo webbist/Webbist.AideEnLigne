@@ -1,11 +1,12 @@
 using AssistClub.Application.DTOs;
 using AssistClub.Application.Interfaces;
-using Domain.Entities;
+using Webbist.AideEnLigne.Data;
+using Webbist.AideEnLigne.Data.Repositories;
 
 namespace AssistClub.Application.Services;
 
 /// <inheritdoc/>
-public class QuestionService(IQuestionRepository questionRepository, Notification notification, ICategoryRepository categoryRepository): IQuestionService
+public class QuestionService(IQuestionRepository questionRepository, Notification notification, ICategoryRepository categoryRepository) : IQuestionService
 {
     /// <summary>
     /// Creates a new question in the system.
@@ -28,12 +29,12 @@ public class QuestionService(IQuestionRepository questionRepository, Notificatio
         {
             throw new ArgumentException($"Question title exceeds the maximum character limit of {QuestionRequestDto.TitleMaxLength}.");
         }
-        
+
         if (questionDto.Content.Length > QuestionRequestDto.ContentMaxLength)
         {
             throw new ArgumentException($"Question content exceeds the maximum character limit of {QuestionRequestDto.ContentMaxLength}.");
         }
-        
+
         var categories = new List<Category>();
         foreach (var catName in questionDto.Categories.Distinct(StringComparer.OrdinalIgnoreCase))
         {
@@ -44,7 +45,7 @@ public class QuestionService(IQuestionRepository questionRepository, Notificatio
                 Name = catName
             });
         }
-        
+
         var question = new Question
         {
             Id = Guid.NewGuid(),
@@ -57,11 +58,11 @@ public class QuestionService(IQuestionRepository questionRepository, Notificatio
             AttachmentName = questionDto.AttachmentName,
             Categories = categories
         };
-        
+
         var createdQuestion = await questionRepository.CreateQuestionAsync(question);
-        
+
         await notification.SendEmailOnCreate(createdQuestion);
-        
+
         return new QuestionResponseDto
         {
             Title = createdQuestion.Title,
@@ -73,7 +74,7 @@ public class QuestionService(IQuestionRepository questionRepository, Notificatio
             Categories = createdQuestion.Categories.Select(c => c.Name).ToList(),
         };
     }
-    
+
     /// <summary>
     /// Retrieves all questions in the system, including user information.
     /// </summary>
@@ -82,7 +83,7 @@ public class QuestionService(IQuestionRepository questionRepository, Notificatio
     /// </returns>
     public async Task<IQueryable<QuestionResponseDto>> GetQuestionsAsync()
     {
-        var questions= await questionRepository.GetQuestions();
+        var questions = await questionRepository.GetQuestions();
         return questions.Select(q => new QuestionResponseDto
         {
             Id = q.Id,
@@ -112,7 +113,7 @@ public class QuestionService(IQuestionRepository questionRepository, Notificatio
     /// </summary>
     /// <param name="id">The ID of the question.</param>
     /// <returns>The <see cref="QuestionResponseDto"/> if found; otherwise, <c>null</c>.</returns>
-    public async Task<QuestionResponseDto?> GetQuestionByIdAsync(Guid id)
+    public async Task<QuestionResponseDto> GetQuestionByIdAsync(Guid id)
     {
         var question = await questionRepository.GetQuestionByIdAsync(id);
         if (question != null)
@@ -161,12 +162,12 @@ public class QuestionService(IQuestionRepository questionRepository, Notificatio
         {
             throw new ArgumentException($"Question title exceeds the maximum character limit of {QuestionRequestDto.TitleMaxLength}.");
         }
-        
+
         if (questionRequest.Content.Length > QuestionRequestDto.ContentMaxLength)
         {
             throw new ArgumentException($"Question content exceeds the maximum character limit of {QuestionRequestDto.ContentMaxLength}.");
         }
-        
+
         var question = new Question
         {
             Id = id,
@@ -189,7 +190,7 @@ public class QuestionService(IQuestionRepository questionRepository, Notificatio
         }
         return result;
     }
-    
+
     /// <summary>
     /// Deletes a question from the system.
     /// </summary>

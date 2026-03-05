@@ -2,7 +2,7 @@
 
     <PropertyGroup>
         <TargetFramework>net8.0</TargetFramework>
-        <Nullable>enable</Nullable>
+        <Nullable>disable</Nullable>
         <ImplicitUsings>enable</ImplicitUsings>
         <InvariantGlobalization>false</InvariantGlobalization>
     </PropertyGroup>
@@ -18,7 +18,7 @@
     </ItemGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\AssistClub.Application\AssistClub.Application.csproj" />
+      <ProjectReference Include="..\AssistClub.Application\Webbist.AideEnLigne.Model.csproj" />
       <ProjectReference Include="..\AssistClub.Infrastructure\Webbist.AideEnLigne.Data.csproj" />
     </ItemGroup>
 

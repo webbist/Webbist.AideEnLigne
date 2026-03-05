@@ -1,7 +1,4 @@
 using AssistClub.Application.DTOs;
-using AssistClub.Application.Interfaces;
-using Domain.Entities;
-using Domain.Enums;
 using MailKit.Net.Smtp;
 using MailKit.Security;
 using Microsoft.Extensions.Configuration;
@@ -9,6 +6,8 @@ using MimeKit;
 using MimeKit.Text;
 using SendGrid;
 using SendGrid.Helpers.Mail;
+using Webbist.AideEnLigne.Data;
+using Webbist.AideEnLigne.Data.Repositories;
 
 namespace AssistClub.Application;
 
@@ -52,7 +51,7 @@ public class Notification(IConfiguration configuration, IUserRepository userRepo
             return false;
         }
     }
-    
+
     /// <summary>
     /// Sends an email using SendGrid API.
     /// </summary>
@@ -81,7 +80,7 @@ public class Notification(IConfiguration configuration, IUserRepository userRepo
             return false;
         }
     }
-    
+
     /// <summary>
     /// Executes multiple email sending tasks safely and reports failures if any.
     /// </summary>
@@ -94,7 +93,7 @@ public class Notification(IConfiguration configuration, IUserRepository userRepo
             Console.WriteLine("[WARNING] Some emails failed to send.");
         }
     }
-    
+
     /// <summary>
     /// Sends an email notification when a new question is created.
     /// </summary>
@@ -109,9 +108,9 @@ public class Notification(IConfiguration configuration, IUserRepository userRepo
     {
         var url = configuration["WebsiteSettings:QuestionUrl"];
         var websiteName = configuration["WebsiteSettings:Name"];
-        var author = await userRepository.GetUserByIdAsync(createdQuestion.UserId) 
+        var author = await userRepository.GetUserByIdAsync(createdQuestion.UserId)
                      ?? throw new ArgumentException($"User with ID {createdQuestion.UserId} not found.");
-        
+
         var recipients = await userRepository.GetEmailsToNotifyOnNewQuestion(createdQuestion.UserId, author.Club);
         var emailTasks = recipients
             .Select(email => SendEmailAsync(new EmailRequest
@@ -127,7 +126,7 @@ public class Notification(IConfiguration configuration, IUserRepository userRepo
                        <p>Merci de contribuer à notre communauté !</p>
                        <p>L'équipe {websiteName}</p>"
             })).ToList();
-        
+
         emailTasks.Add(SendEmailAsync(new EmailRequest
         {
             To = author.Email,
@@ -142,10 +141,10 @@ public class Notification(IConfiguration configuration, IUserRepository userRepo
                    <p>Merci de faire confiance à {websiteName}.</p>
                    <p>L'équipe {websiteName}</p>"
         }));
-        
+
         await SafeWhenAll(emailTasks);
     }
-    
+
     /// <summary>
     /// Sends an email notification when a question is updated.
     /// </summary>
@@ -160,9 +159,9 @@ public class Notification(IConfiguration configuration, IUserRepository userRepo
     {
         var url = configuration["WebsiteSettings:QuestionUrl"];
         var websiteName = configuration["WebsiteSettings:Name"];
-        var author = await userRepository.GetUserByIdAsync(updatedQuestion.UserId) 
+        var author = await userRepository.GetUserByIdAsync(updatedQuestion.UserId)
                      ?? throw new ArgumentException($"User with ID {updatedQuestion.UserId} not found.");
-        
+
         var recipients = await userRepository.GetEmailsToNotifyOnUpdateQuestion(updatedQuestion.Id, updatedQuestion.UserId);
         var emailTasks = recipients
             .Select(email => SendEmailAsync(new EmailRequest
@@ -199,7 +198,7 @@ public class Notification(IConfiguration configuration, IUserRepository userRepo
 
         await SafeWhenAll(emailTasks);
     }
-    
+
     /// <summary>
     /// Sends an email notification when an answer is updated, particularly if marked as official.
     /// </summary>
@@ -215,9 +214,9 @@ public class Notification(IConfiguration configuration, IUserRepository userRepo
     {
         var url = configuration["WebsiteSettings:QuestionUrl"];
         var websiteName = configuration["WebsiteSettings:Name"];
-        var author = await userRepository.GetUserByIdAsync(updatedAnswer.UserId) 
+        var author = await userRepository.GetUserByIdAsync(updatedAnswer.UserId)
                      ?? throw new ArgumentException($"User with ID {updatedAnswer.UserId} not found.");
-        
+
         var emailTasks = new List<Task<bool>>();
         if (updatedAnswer.Status == AnswerStatus.Official.ToString())
         {
@@ -236,7 +235,7 @@ public class Notification(IConfiguration configuration, IUserRepository userRepo
                        <p>L'équipe {websiteName}</p>"
             })));
         }
-        
+
         if (updatedAnswer.ModifiedBy != author.Id && author.NotificationPreference.NotifyOnMyQuestionOrAnswerModifiedByAdmin)
         {
             emailTasks.Add(SendEmailAsync(new EmailRequest
@@ -253,10 +252,10 @@ public class Notification(IConfiguration configuration, IUserRepository userRepo
                        <p>L'équipe {websiteName}</p>"
             }));
         }
-        
+
         await SafeWhenAll(emailTasks);
     }
-    
+
     /// <summary>
     /// Sends an email notification when a new answer is published.
     /// </summary>
@@ -271,9 +270,9 @@ public class Notification(IConfiguration configuration, IUserRepository userRepo
     {
         var url = configuration["WebsiteSettings:QuestionUrl"];
         var websiteName = configuration["WebsiteSettings:Name"];
-        var author = await userRepository.GetUserByIdAsync(answer.Question.UserId) 
+        var author = await userRepository.GetUserByIdAsync(answer.Question.UserId)
                      ?? throw new ArgumentException($"User with ID {answer.Question.UserId} not found.");
-        
+
         var recipients = await userRepository.GetEmailsToNotifyOnNewAnswer(answer.UserId, answer.Question);
         var emailTasks = recipients
             .Select(email => SendEmailAsync(new EmailRequest
@@ -290,7 +289,7 @@ public class Notification(IConfiguration configuration, IUserRepository userRepo
                         <p>L'équipe {websiteName}</p>"
             }))
             .ToList();
-        
+
         if (author.NotificationPreference.NotifyOnAnswerPublishedOnMyQuestion && answer.UserId != author.Id)
         {
             emailTasks.Add(SendEmailAsync(new EmailRequest
@@ -307,10 +306,10 @@ public class Notification(IConfiguration configuration, IUserRepository userRepo
                         <p>L'équipe {websiteName}</p>"
             }));
         }
-        
+
         await SafeWhenAll(emailTasks);
     }
-    
+
     /// <summary>
     /// Sends an email notification when an answer is marked as official.
     /// </summary>
@@ -325,9 +324,9 @@ public class Notification(IConfiguration configuration, IUserRepository userRepo
     {
         var url = configuration["WebsiteSettings:QuestionUrl"];
         var websiteName = configuration["WebsiteSettings:Name"];
-        var author = await userRepository.GetUserByIdAsync(answer.Question.UserId) 
+        var author = await userRepository.GetUserByIdAsync(answer.Question.UserId)
                      ?? throw new ArgumentException($"User with ID {answer.Question.UserId} not found.");
-        
+
         var recipients = await userRepository.GetEmailsToNotifyOnOfficialAnswer(answer.UserId, answer.Question);
         var emailTasks = recipients
             .Select(email => SendEmailAsync(new EmailRequest
@@ -344,7 +343,7 @@ public class Notification(IConfiguration configuration, IUserRepository userRepo
                         <p>L'équipe {websiteName}</p>"
             }))
             .ToList();
-        
+
         if (author.NotificationPreference.NotifyOnAnswerToMyQuestionMarkedOfficial)
         {
             emailTasks.Add(SendEmailAsync(new EmailRequest
@@ -361,7 +360,7 @@ public class Notification(IConfiguration configuration, IUserRepository userRepo
                         <p>L'équipe {websiteName}</p>"
             }));
         }
-        
+
         await SafeWhenAll(emailTasks);
     }
 }

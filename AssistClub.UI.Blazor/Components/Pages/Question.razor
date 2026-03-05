@@ -118,8 +118,8 @@ else
 
 @code {
     [Parameter] public string Id { get; set; }
-    private QuestionApiResponse? _question;
-    private AnswerList? _answerList;
+    private QuestionApiResponse _question;
+    private AnswerList _answerList;
     
     protected override async Task OnInitializedAsync()
     {

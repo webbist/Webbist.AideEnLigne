@@ -18,7 +18,7 @@ public interface IUserService
     /// <returns>
     /// A <see cref="UserResponseDto"/> containing user details if found; otherwise, <c>null</c>.
     /// </returns>
-    Task<UserResponseDto?> GetUserByEmailAsync(string email);
+    Task<UserResponseDto> GetUserByEmailAsync(string email);
     
     /// <summary>
     /// Creates a new user in the system.
@@ -34,7 +34,7 @@ public interface IUserService
     /// <returns>
     /// A <see cref="UserResponseDto"/> containing user details if found; otherwise, <c>null</c>.
     /// </returns>
-    Task<UserResponseDto?> GetUserByIdAsync(Guid id);
+    Task<UserResponseDto> GetUserByIdAsync(Guid id);
 
     /// <summary>
     /// Retrieves the notification preferences for a user by their ID.
@@ -43,7 +43,7 @@ public interface IUserService
     /// <returns>
     /// A <see cref="NotificationPreferenceRequest"/> containing the user's notification preferences if found; otherwise, <c>null</c>.
     /// </returns>
-    Task<NotificationPreferenceRequest?> GetUserNotificationPreferencesAsync(Guid userId);
+    Task<NotificationPreferenceRequest> GetUserNotificationPreferencesAsync(Guid userId);
     
     /// <summary>
     /// Updates the notification preferences for a user.

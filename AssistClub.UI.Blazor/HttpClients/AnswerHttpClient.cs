@@ -17,7 +17,7 @@ public class AnswerHttpClient(HttpClient http)
     /// <returns>
     /// A <see cref="AnswerApiResponse"/> representing the created answer, or <c>null</c> if the request fails.
     /// </returns>
-    public async Task<AnswerApiResponse?> CreateAnswerAsync(AnswerRequest answer)
+    public async Task<AnswerApiResponse> CreateAnswerAsync(AnswerRequest answer)
     {
         try
         {
@@ -42,7 +42,7 @@ public class AnswerHttpClient(HttpClient http)
     /// <returns>
     /// A collection of <see cref="AnswerApiResponse"/> entities if successful; otherwise, <c>null</c> in case of an error.
     /// </returns>
-    public async Task<IEnumerable<AnswerApiResponse>?> GetAnswersAsync(Guid questionId, Guid userId)
+    public async Task<IEnumerable<AnswerApiResponse>> GetAnswersAsync(Guid questionId, Guid userId)
     {
         try
         {
@@ -109,7 +109,7 @@ public class AnswerHttpClient(HttpClient http)
     /// <returns>
     /// A collection of <see cref="AnswerApiResponse"/> entities if successful; otherwise, <c>null</c> in case of an error.
     /// </returns>
-    public async Task<IEnumerable<AnswerApiResponse>?> GetAnswersByUserIdAsync(Guid userId)
+    public async Task<IEnumerable<AnswerApiResponse>> GetAnswersByUserIdAsync(Guid userId)
     {
         try
         {

@@ -39,7 +39,7 @@
     
     private string _categoryInput = string.Empty;
     private List<string> _suggestedCategories = [];
-    private CancellationTokenSource? _debounceCts;
+    private CancellationTokenSource _debounceCts;
 
     private async Task OnCategoryInputChanged(ChangeEventArgs e)
     {

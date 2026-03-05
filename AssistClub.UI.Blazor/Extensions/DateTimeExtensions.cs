@@ -34,11 +34,6 @@ public static class DateTimeExtensions
     /// <returns>A localized string representing the time difference.</returns>
     public static string GetTimeAgo(this DateTime dateTimeUtc, IStringLocalizer localizer)
     {
-        if (dateTimeUtc == null)
-        {
-            return localizer["TimeAgoUnknown"];
-        }
-
         var timeSpan = DateTime.UtcNow - dateTimeUtc;
 
         if (timeSpan.TotalSeconds < 60)

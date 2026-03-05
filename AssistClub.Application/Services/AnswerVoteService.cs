@@ -1,6 +1,7 @@
 using AssistClub.Application.DTOs;
 using AssistClub.Application.Interfaces;
-using Domain.Entities;
+using Webbist.AideEnLigne.Data;
+using Webbist.AideEnLigne.Data.Repositories;
 
 namespace AssistClub.Application.Services;
 
@@ -20,9 +21,9 @@ public class AnswerVoteService(IAnswerVoteRepository answerVoteRepository) : IAn
     public async Task<bool> ToggleVoteAsync(AnswerVoteRequest request)
     {
         var existingVote = await answerVoteRepository.GetVoteAsync(request.UserId, request.AnswerId);
-        
+
         if (existingVote != null) return await answerVoteRepository.RemoveVoteAsync(existingVote);
-        
+
         var newVote = new AnswerVote
         {
             AnswerId = request.AnswerId,

@@ -9,6 +9,11 @@ namespace AssistClub.UI.Blazor.HttpClients;
 /// <param name="http"><c>HttpClient</c> instance used for sending requests.</param>
 public class CategoryHttpClient(HttpClient http)
 {
+    public async Task<IEnumerable<CategoryApiResponse>> GetCategoriesAsync()
+    {
+        return await GetCategoriesAsync(null);
+    }
+
     /// <summary>
     /// Sends a request to retrieve all categories in the system filtered by a search term.
     /// </summary>
@@ -16,7 +21,7 @@ public class CategoryHttpClient(HttpClient http)
     /// <returns>
     /// A collection of <see cref="CategoryApiResponse"/> entities if successful; otherwise, <c>null</c> in case of an error.
     /// </returns>
-    public async Task<IEnumerable<CategoryApiResponse>?> GetCategoriesAsync(string? term = null)
+    public async Task<IEnumerable<CategoryApiResponse>> GetCategoriesAsync(string term)
     {
         try
         {

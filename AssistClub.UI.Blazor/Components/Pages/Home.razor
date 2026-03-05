@@ -63,25 +63,25 @@
 @code {
     [Parameter]
     [SupplyParameterFromQuery]
-    public string? Query { get; set; }
+    public string Query { get; set; }
     
     [Parameter]
     [SupplyParameterFromQuery]
-    public string? From { get; set; }
+    public string From { get; set; }
     
     [Parameter]
     [SupplyParameterFromQuery]
-    public string? To { get; set; }
+    public string To { get; set; }
     
     [Parameter]
     [SupplyParameterFromQuery]
-    public string? Status { get; set; }
+    public string Status { get; set; }
     
     [Parameter]
     [SupplyParameterFromQuery(Name = "categories")]
-    public string? Categories { get; set; }
+    public string Categories { get; set; }
     
-    private IEnumerable<QuestionApiResponse>? _questions;
+    private IEnumerable<QuestionApiResponse> _questions;
 
     protected override async Task OnParametersSetAsync()
     {

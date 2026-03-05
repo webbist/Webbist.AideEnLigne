@@ -68,8 +68,8 @@
     [Parameter] public EventCallback<QuestionRequest> QuestionUpdated { get; set; }
     
     private QuestionRequest _questionModel = new();
-    private string? _fileContent;
-    private string? _fileName;
+    private string _fileContent;
+    private string _fileName;
     private bool _isSubmitting;
     
     protected override void OnInitialized()

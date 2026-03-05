@@ -58,7 +58,7 @@
             new(ClaimTypes.NameIdentifier, existingUser.Id.ToString()),
             new(ClaimTypes.GivenName, existingUser.Fullname),
             new(ClaimTypes.Email, existingUser.Email),
-            new("photo", existingUser.Photo ?? "images/default.jpeg"),
+            new("photo", !string.IsNullOrWhiteSpace(existingUser.Photo) ? existingUser.Photo : "images/default.jpeg"),
             new("club", existingUser.Club),
             new(ClaimTypes.Role, existingUser.Role.ToString())
         };

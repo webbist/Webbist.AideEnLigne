@@ -20,7 +20,7 @@ public class QuestionHttpClient(HttpClient http)
     /// <returns>
     /// The created <see cref="QuestionApiResponse"/> entity if successful; otherwise, <c>null</c> in case of an error.
     /// </returns>
-    public async Task<QuestionApiResponse?> CreateQuestionAsync(QuestionRequest question)
+    public async Task<QuestionApiResponse> CreateQuestionAsync(QuestionRequest question)
     {
         try
         {
@@ -41,7 +41,7 @@ public class QuestionHttpClient(HttpClient http)
     /// <returns>
     /// The <see cref="QuestionApiResponse"/> entity if successful; otherwise, <c>null</c> in case of an error.
     /// </returns>
-    public async Task<QuestionApiResponse?> GetQuestionAsync(Guid id)
+    public async Task<QuestionApiResponse> GetQuestionAsync(Guid id)
     {
         try
         {
@@ -84,7 +84,7 @@ public class QuestionHttpClient(HttpClient http)
     /// <returns>
     /// A collection of <see cref="QuestionApiResponse"/> entities if successful; otherwise, <c>null</c> in case of an error.
     /// </returns>
-    public async Task<IEnumerable<QuestionApiResponse>?> GetQuestionsByUserIdAsync(Guid userId)
+    public async Task<IEnumerable<QuestionApiResponse>> GetQuestionsByUserIdAsync(Guid userId)
     {
         try
         {
@@ -120,7 +120,13 @@ public class QuestionHttpClient(HttpClient http)
             return false;
         }
     }
-    
+
+    public async Task<IEnumerable<QuestionApiResponse>> GetQuestionsFilteredAsync(QuestionVisibility visibility,
+                                                                                  string search)
+    {
+        return await GetQuestionsFilteredAsync(visibility, search, null, null, null, null);
+    }
+
     /// <summary>
     /// Sends a request to retrieve questions filtered by visibility, search term, and date range.
     /// </summary>
@@ -133,13 +139,12 @@ public class QuestionHttpClient(HttpClient http)
     /// <returns>
     /// A collection of <see cref="QuestionApiResponse"/> entities if successful; otherwise, <c>null</c> in case of an error.
     /// </returns>
-    public async Task<IEnumerable<QuestionApiResponse>?> GetQuestionsFilteredAsync(
-        QuestionVisibility visibility,
-        string? search = null,
-        DateTime? from = null,
-        DateTime? to = null,
-        List<string>? statuses = null,
-        List<string>? categories = null)
+    public async Task<IEnumerable<QuestionApiResponse>> GetQuestionsFilteredAsync(QuestionVisibility visibility,
+                                                                                  string search,
+                                                                                  DateTime? from,
+                                                                                  DateTime? to,
+                                                                                  List<string> statuses,
+                                                                                  List<string> categories)
     {
         try
         {

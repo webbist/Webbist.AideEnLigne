@@ -13,8 +13,6 @@
 // You should have received a copy of the GNU General Public License
 // along with this program; if not, see <https://www.gnu.org/licenses/old-licenses/gpl-2.0.html>.
 
-using AssistClub.Application.Interfaces;
-using Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
@@ -51,7 +49,7 @@ namespace Webbist.AideEnLigne.Data.Repositories
         /// <param name="id">The ID of the question.</param>
         /// <returns>The <see cref="Question"/> entity if found; otherwise, <c>null</c>.</returns>
         /// <exception cref="InvalidOperationException">Thrown if multiple questions are found with the same ID.</exception>
-        public async Task<Question?> GetQuestionByIdAsync(Guid id)
+        public async Task<Question> GetQuestionByIdAsync(Guid id)
         {
             try
             {

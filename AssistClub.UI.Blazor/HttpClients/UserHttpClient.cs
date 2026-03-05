@@ -17,7 +17,7 @@ public class UserHttpClient(HttpClient http)
     /// </remarks>
     /// <param name="email">The email address of the user to retrieve.</param>
     /// <returns>A <see cref="UserViewModel"/> containing user details, or <c>null</c> if not found.</returns>
-    public async Task<UserViewModel?> GetUserByEmail(string email)
+    public async Task<UserViewModel> GetUserByEmail(string email)
     {
         try
         {
@@ -66,7 +66,7 @@ public class UserHttpClient(HttpClient http)
     /// </summary>
     /// <param name="id">The ID of the user to retrieve.</param>
     /// <returns>A <see cref="UserViewModel"/> containing user details, or <c>null</c> if not found.</returns>
-    public async Task<UserViewModel?> GetUserByIdAsync(Guid id)
+    public async Task<UserViewModel> GetUserByIdAsync(Guid id)
     {
         try
         {
@@ -98,7 +98,7 @@ public class UserHttpClient(HttpClient http)
     /// <returns>
     /// A <see cref="NotificationPreferenceRequest"/> containing the user's notification preferences, or <c>null</c> if not found.
     /// </returns>
-    public async Task<NotificationPreferenceRequest?> GetNotificationPreferences(Guid id)
+    public async Task<NotificationPreferenceRequest> GetNotificationPreferences(Guid id)
     {
         try
         {

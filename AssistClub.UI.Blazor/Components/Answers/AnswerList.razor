@@ -125,7 +125,7 @@
 @code {
     [Parameter] public Guid QuestionId { get; set; }
     [Parameter] public EventCallback OfficialStatusChanged { get; set; }
-    private IEnumerable<AnswerApiResponse>? _answers;
+    private IEnumerable<AnswerApiResponse> _answers;
     private Dictionary<Guid, ElementReference> _buttonRefMap = new();
     private ElementReference? _currentTooltipRef;
     private bool _isProcessingOfficialToggle;

@@ -13,8 +13,6 @@
 // You should have received a copy of the GNU General Public License
 // along with this program; if not, see <https://www.gnu.org/licenses/old-licenses/gpl-2.0.html>.
 
-using AssistClub.Application.Interfaces;
-using AssistClub.Application.Services;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -39,14 +37,10 @@ namespace Webbist.AideEnLigne.Data
             services.AddDbContext<DataContext>(
                 options => options.UseSqlServer(configuration.GetConnectionString("DefaultConnection")));
 
-            services.AddScoped<IUserService, UserService>();
             services.AddScoped<IUserRepository, UserRepository>();
-            services.AddScoped<IQuestionService, QuestionService>();
             services.AddScoped<IQuestionRepository, QuestionRepository>();
-            services.AddScoped<IAnswerService, AnswerService>();
             services.AddScoped<IAnswerRepository, AnswerRepository>();
             services.AddScoped<IAnswerVoteRepository, AnswerVoteRepository>();
-            services.AddScoped<IAnswerVoteService, AnswerVoteService>();
             services.AddScoped<ICategoryRepository, CategoryRepository>();
             return services;
         }

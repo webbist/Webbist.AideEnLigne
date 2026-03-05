@@ -13,11 +13,9 @@
 // You should have received a copy of the GNU General Public License
 // along with this program; if not, see <https://www.gnu.org/licenses/old-licenses/gpl-2.0.html>.
 
-using AssistClub.Application.Interfaces;
-using Domain.Entities;
-using Domain.Enums;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
+using Webbist.AideEnLigne.Data;
 
 namespace Webbist.AideEnLigne.Data.Repositories
 {
@@ -72,7 +70,7 @@ namespace Webbist.AideEnLigne.Data.Repositories
         /// Returns the updated <see cref="Answer"/> entity if successful; otherwise, <c>null</c>.
         /// </returns>
         /// <exception cref="DbUpdateException">Thrown if an error occurs while saving the answer to the database.</exception>
-        public async Task<Answer?> UpdateAnswerStatusAsync(Guid answerId, AnswerStatus newStatus)
+        public async Task<Answer> UpdateAnswerStatusAsync(Guid answerId, AnswerStatus newStatus)
         {
             try
             {

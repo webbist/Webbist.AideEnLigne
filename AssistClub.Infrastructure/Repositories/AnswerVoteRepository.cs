@@ -13,8 +13,6 @@
 // You should have received a copy of the GNU General Public License
 // along with this program; if not, see <https://www.gnu.org/licenses/old-licenses/gpl-2.0.html>.
 
-using AssistClub.Application.Interfaces;
-using Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 
 namespace Webbist.AideEnLigne.Data.Repositories
@@ -37,7 +35,7 @@ namespace Webbist.AideEnLigne.Data.Repositories
         /// <exception cref="InvalidOperationException">
         /// Thrown if multiple votes are found for the same user and answer.
         /// </exception>
-        public async Task<AnswerVote?> GetVoteAsync(Guid userId, Guid answerId)
+        public async Task<AnswerVote> GetVoteAsync(Guid userId, Guid answerId)
         {
             try
             {

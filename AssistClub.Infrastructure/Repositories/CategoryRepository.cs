@@ -13,8 +13,6 @@
 // You should have received a copy of the GNU General Public License
 // along with this program; if not, see <https://www.gnu.org/licenses/old-licenses/gpl-2.0.html>.
 
-using AssistClub.Application.Interfaces;
-using Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 
 namespace Webbist.AideEnLigne.Data.Repositories
@@ -44,7 +42,7 @@ namespace Webbist.AideEnLigne.Data.Repositories
         /// <returns>
         /// The <see cref="Category"/> entity if found; otherwise, <c>null</c>.
         /// </returns>
-        public async Task<Category?> GetCategoryByNameAsync(string name)
+        public async Task<Category> GetCategoryByNameAsync(string name)
         {
             return await db.Categories.FirstOrDefaultAsync(c => c.Name.ToLower() == name.ToLower());
         }

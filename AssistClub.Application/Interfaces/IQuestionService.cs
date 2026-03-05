@@ -42,7 +42,7 @@ public interface IQuestionService
     /// </summary>
     /// <param name="id">The ID of the question.</param>
     /// <returns>The <see cref="QuestionResponseDto"/> if found; otherwise, <c>null</c>.</returns>
-    Task<QuestionResponseDto?> GetQuestionByIdAsync(Guid id);
+    Task<QuestionResponseDto> GetQuestionByIdAsync(Guid id);
 
     /// <summary>
     /// Updates an existing question in the system.

@@ -110,11 +110,11 @@
 
 @code {
     private QuestionRequest _questionModel = new();
-    private string? _fileContent;
-    private string? _fileName;
+    private string _fileContent;
+    private string _fileName;
     private string _searchTerm = string.Empty;
     private List<QuestionApiResponse> _suggestedQuestions = new();
-    private System.Timers.Timer? _debounceTimer;
+    private System.Timers.Timer _debounceTimer;
     private bool _isSubmitting;
     
     private async void CloseSuggestions()

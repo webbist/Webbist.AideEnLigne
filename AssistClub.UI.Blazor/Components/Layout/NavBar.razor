@@ -106,13 +106,13 @@
 
 @code {
     private string _searchTerm = string.Empty;
-    private IEnumerable<QuestionApiResponse>? _suggestedQuestions = new List<QuestionApiResponse>();
+    private IEnumerable<QuestionApiResponse> _suggestedQuestions = new List<QuestionApiResponse>();
     private DateTime? _startDate;
     private DateTime? _endDate;
     private List<string> _selectedStatuses = new();
     private List<string> _selectedCategories = new();
     private List<CategoryApiResponse> _categories = new();
-    
+
     protected override async Task OnInitializedAsync()
     {
         var categoryResult = await CategoryHttpClient.GetCategoriesAsync();
