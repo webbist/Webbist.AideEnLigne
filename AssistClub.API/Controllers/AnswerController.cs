@@ -74,7 +74,7 @@ public class AnswerController(IAnswerService answerService, ILogger<AnswerContro
             return StatusCode(500, e.Message);
         }
     }
-    
+
     /// <summary>
     /// Updates the status of an answer.
     /// </summary>
@@ -99,7 +99,7 @@ public class AnswerController(IAnswerService answerService, ILogger<AnswerContro
             return StatusCode(500, e.Message);
         }
     }
-    
+
     /// <summary>
     /// Updates an existing answer in the system.
     /// </summary>

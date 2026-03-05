@@ -15,7 +15,7 @@
     </ItemGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\AssistClub.Infrastructure\Webbist.AideEnLigne.Data.csproj" />
+      <ProjectReference Include="..\Webbist.AideEnLigne.Data\Webbist.AideEnLigne.Data.csproj" />
     </ItemGroup>
 
 </Project>

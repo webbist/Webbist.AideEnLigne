@@ -18,13 +18,13 @@
     </ItemGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\AssistClub.Application\Webbist.AideEnLigne.Model.csproj" />
-      <ProjectReference Include="..\AssistClub.Infrastructure\Webbist.AideEnLigne.Data.csproj" />
+      <Folder Include="uploads\" />
+      <Folder Include="wwwroot\uploads\" />
     </ItemGroup>
 
     <ItemGroup>
-      <Folder Include="uploads\" />
-      <Folder Include="wwwroot\uploads\" />
+      <ProjectReference Include="..\Webbist.AideEnLigne.Data\Webbist.AideEnLigne.Data.csproj" />
+      <ProjectReference Include="..\Webbist.AideEnLigne.Model\Webbist.AideEnLigne.Model.csproj" />
     </ItemGroup>
 
 </Project>
