@@ -24,12 +24,12 @@ namespace Webbist.AideEnLigne.Data
         /// Indicates that the answer is pending review or approval.
         /// </summary>
         Pending,
-
+    
         /// <summary>
         /// Indicates that the answer has been approved and is now official.
         /// </summary>
         Official,
-
+    
         /// <summary>
         /// Indicates that the answer has been rejected or is no longer valid.
         /// </summary>

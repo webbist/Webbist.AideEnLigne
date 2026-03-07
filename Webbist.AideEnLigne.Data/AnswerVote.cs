@@ -15,16 +15,36 @@
 
 namespace Webbist.AideEnLigne.Data
 {
+    /// <summary>
+    /// Represents an answer to a question in the AideEnLigne application.
+    /// </summary>
     public partial class AnswerVote
     {
-        public Guid AnswerId { get; set; }
-
-        public Guid UserId { get; set; }
-
-        public DateTime? CreatedAt { get; set; }
-
+        #region Properties
+        /// <summary>
+        /// Gets or sets the answer.
+        /// </summary>
         public virtual Answer Answer { get; set; } = null!;
 
+        /// <summary>
+        /// Gets or sets the answer identifier.
+        /// </summary>
+        public Guid AnswerId { get; set; }
+
+        /// <summary>
+        /// Gets or sets the created at.
+        /// </summary>
+        public DateTime? CreatedAt { get; set; }
+
+        /// <summary>
+        /// Gets or sets the user.
+        /// </summary>
         public virtual User User { get; set; } = null!;
+        
+        /// <summary>
+        /// Gets or sets the user identifier.
+        /// </summary>
+        public Guid UserId { get; set; }
+        #endregion
     }
 }

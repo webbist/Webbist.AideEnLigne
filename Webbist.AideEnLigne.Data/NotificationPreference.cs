@@ -15,24 +15,56 @@
 
 namespace Webbist.AideEnLigne.Data
 {
+    /// <summary>
+    /// Represents the notification preferences for a user in the AideEnLigne application.
+    /// </summary>
     public partial class NotificationPreference
     {
-        public Guid UserId { get; set; }
-
-        public bool NotifyOnNewClubQuestion { get; set; }
-
+        #region Properties
+        /// <summary>
+        /// Gets or sets a value indicating whether to notify the user when an answer is published on his questions.
+        /// </summary>
         public bool NotifyOnAnswerPublishedOnMyQuestion { get; set; }
 
+        /// <summary>
+        /// Gets or sets a value indicating whether to notify the user when an answer to his questions are marked official.
+        /// </summary>
         public bool NotifyOnAnswerToMyQuestionMarkedOfficial { get; set; }
 
-        public bool NotifyOnMyQuestionOrAnswerModifiedByAdmin { get; set; }
-
+        /// <summary>
+        /// Gets or sets a value indicating whether to notify on any official answer in related questions.
+        /// </summary>
         public bool NotifyOnAnyOfficialAnswerInQuestionIrelated { get; set; }
 
-        public bool NotifyOnQuestionIrelatedModifiedByAuthor { get; set; }
+        /// <summary>
+        /// Gets or sets a value indicating whether to notify the user when one of his question or answer is modified by an admin.
+        /// </summary>
+        public bool NotifyOnMyQuestionOrAnswerModifiedByAdmin { get; set; }
 
+        /// <summary>
+        /// Gets or sets a value indicating whether to notify the user when a new answer is posted on his related questions.
+        /// </summary>
         public bool NotifyOnNewAnswerInQuestionIrelated { get; set; }
 
+        /// <summary>
+        /// Gets or sets a value indicating whether to notify the user when a new club question is posted.
+        /// </summary>
+        public bool NotifyOnNewClubQuestion { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether to notify the user when a related question is modified by the author.
+        /// </summary>
+        public bool NotifyOnQuestionIrelatedModifiedByAuthor { get; set; }
+
+        /// <summary>
+        /// Gets or sets the user.
+        /// </summary>
         public virtual User User { get; set; } = null!;
+
+        /// <summary>
+        /// Gets or sets the user identifier.
+        /// </summary>
+        public Guid UserId { get; set; }
+        #endregion
     }
 }

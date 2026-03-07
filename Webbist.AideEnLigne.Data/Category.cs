@@ -15,12 +15,26 @@
 
 namespace Webbist.AideEnLigne.Data
 {
+    /// <summary>
+    /// Represents a category in the AideEnLigne application.
+    /// </summary>
     public partial class Category
     {
+        #region Properties
+        /// <summary>
+        /// Gets or sets the identifier.
+        /// </summary>
         public Guid Id { get; set; }
 
+        /// <summary>
+        /// Gets or sets the name.
+        /// </summary>
         public string Name { get; set; } = null!;
 
-        public virtual ICollection<Question> Questions { get; set; } = new List<Question>();
+        /// <summary>
+        /// Gets or sets the questions.
+        /// </summary>
+        public virtual ICollection<Question> Questions { get; set; } = [];
+        #endregion
     }
 }

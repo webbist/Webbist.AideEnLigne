@@ -16,12 +16,11 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Webbist.AideEnLigne.Data.Repositories;
 
 namespace Webbist.AideEnLigne.Data
 {
     /// <summary>
-    /// Dependency injection for the infrastructure layer.
+    /// Represents the dependency injection configuration for the data layer of the application.
     /// </summary>
     public static class DependencyInjection
     {
@@ -32,16 +31,10 @@ namespace Webbist.AideEnLigne.Data
         /// <param name="services">The service collection.</param>
         /// <param name="configuration">The application configuration.</param>
         /// <returns>The updated service collection.</returns>
-        public static IServiceCollection AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
+        public static IServiceCollection AddData(this IServiceCollection services, IConfiguration configuration)
         {
-            services.AddDbContext<DataContext>(
-                options => options.UseSqlServer(configuration.GetConnectionString("DefaultConnection")));
+            services.AddDbContext<DataContext>(o => o.UseSqlServer(configuration.GetConnectionString("DefaultConnection")));
 
-            services.AddScoped<IUserRepository, UserRepository>();
-            services.AddScoped<IQuestionRepository, QuestionRepository>();
-            services.AddScoped<IAnswerRepository, AnswerRepository>();
-            services.AddScoped<IAnswerVoteRepository, AnswerVoteRepository>();
-            services.AddScoped<ICategoryRepository, CategoryRepository>();
             return services;
         }
         #endregion
