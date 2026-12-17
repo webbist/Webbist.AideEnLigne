@@ -13,8 +13,8 @@
 
 <EditForm Model="_answerModel" OnValidSubmit="PublishAnswer">
     <DataAnnotationsValidator />
-    <div class="py-4">
-        <label class="text-black fw-medium pb-2">@AnswerFormLocalizer["ComponentTitle"]</label>
+    <RadzenCard class="mt-3 mb-4">
+        <label class="fw-medium pb-2">@AnswerFormLocalizer["ComponentTitle"]</label>
         <div class="pb-3">
             <RadzenHtmlEditor @bind-Value="_answerModel.Content" style="height: 200px;" UploadUrl="upload/image">
                 <RadzenHtmlEditorUndo/>
@@ -47,7 +47,7 @@
                 @AnswerFormLocalizer["FormSubmitButton"]
             </button>
         </div>
-    </div>
+    </RadzenCard>
 </EditForm>
 
 @code {

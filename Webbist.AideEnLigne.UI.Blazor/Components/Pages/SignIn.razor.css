@@ -1,6 +1,13 @@
 .title {
+    margin: 0;
     padding: 1.5rem;
     text-align: center;
-    margin: 0 calc(-1* 1rem) 1.5rem;
-    background-color: #353F72;
+    font-size: 2rem;
+    font-weight: 400;
+    color: #fff;
+    background-color: var(--ael-header);
+}
+
+.signin-body {
+    padding: 2rem 1.5rem 2.5rem;
 }

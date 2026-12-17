@@ -33,5 +33,5 @@
 }
 
 .categories {
-    background: #006bb7!important;
+    background: var(--ael-accent)!important;
 }

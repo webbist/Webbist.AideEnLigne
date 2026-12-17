@@ -1,0 +1,17 @@
+Webbist.AideEnLigne
+
+Le code source de ce projet est distribué sous GNU General Public License,
+version 2 (voir le fichier LICENSE).
+
+Les images de marque de Webbist (logo, photo par défaut, favicon) ne font pas
+partie du dépôt : elles sont © Webbist, tous droits réservés, et ne sont pas
+couvertes par la GPL. Les fichiers suivants du dépôt sont des images génériques
+de remplacement :
+
+  - Webbist.AideEnLigne.UI.Blazor/wwwroot/images/logo.png
+  - Webbist.AideEnLigne.UI.Blazor/wwwroot/images/photoDefault.jpg
+  - Webbist.AideEnLigne.UI.Blazor/wwwroot/favicon.ico
+  - Webbist.AideEnLigne.UI.Blazor/wwwroot/favicon.png
+
+Toute personne qui réutilise ou redistribue ce projet doit les remplacer par
+ses propres éléments. Aucun droit sur les marques et logos de Webbist n'est accordé.

@@ -8,7 +8,7 @@
 .author-span {
     font-size: 13px;
     font-weight: 500;
-    color: #0d233e;
+    color: var(--ael-text);
 }
 
 .answer-date {
@@ -52,7 +52,7 @@
 
 .btn-vote {
     padding: 0;
-    color: #006bb7;
+    color: var(--ael-accent);
 }
 
 @media (max-width: 768px) {

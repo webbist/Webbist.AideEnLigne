@@ -38,7 +38,7 @@ public sealed class AfterLoginProcessor(
     /// <summary>
     /// Image affichée quand le joueur n'a pas de photo.
     /// </summary>
-    public const string DefaultPhoto = "images/default.jpeg";
+    public const string DefaultPhoto = "images/photoDefault.jpg";
 
     /// <summary>
     /// Nom du type de claim portant la photo.

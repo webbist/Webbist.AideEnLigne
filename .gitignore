@@ -8,6 +8,9 @@ riderModule.iml
 .vs
 *.user
 
+# Images de marque propriétaires (non distribuées, voir NOTICE)
+/.branding/
+
 # Secrets et configuration locale (dépôt public, S-65)
 appsettings.*.local.json
 .env

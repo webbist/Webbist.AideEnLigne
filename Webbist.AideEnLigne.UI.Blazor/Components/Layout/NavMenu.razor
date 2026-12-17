@@ -4,7 +4,7 @@
 <div class="top-row ps-3 navbar navbar-dark">
     <div class="container-fluid">
         <NavLink class="navbar-brand" href="/">
-            <img src="images/logo_assistclub_v1.png" alt="Logo" class="main_logo" />
+            <img src="images/logo.png" alt="Logo" class="main_logo" />
             @Platform.Value.Name
         </NavLink>
     </div>
@@ -14,13 +14,13 @@
 
 <div class="nav-scrollable" onclick="document.querySelector('.navbar-toggler').click()">
     <nav class="flex-column">
-        <div class="nav-item px-3">
+        <div class="nav-item">
             <NavLink class="nav-link" href="" Match="NavLinkMatch.All">
                 <span class="bi bi-house-door-fill-nav-menu" aria-hidden="true"></span> @NavMenuLocalizer["HomeLabel"]
             </NavLink>
         </div>
 
-        <div class="nav-item px-3">
+        <div class="nav-item">
             <NavLink class="nav-link" href="AskQuestion">
                 <span class="bi bi-plus-square-fill-nav-menu" aria-hidden="true"></span> @NavMenuLocalizer["AskQuestionLabel"]
             </NavLink>

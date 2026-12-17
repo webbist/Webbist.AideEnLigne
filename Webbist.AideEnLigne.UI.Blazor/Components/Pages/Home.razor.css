@@ -43,11 +43,11 @@
 .info-footer h5 {
     font-size: 14px;
     font-weight: 500;
-    color: #0d233e;
+    color: var(--ael-text);
 }
 
 .info-footer a {
-    color: #0d233e;
+    color: var(--ael-text);
     transition: all 0.3s;
 }
 
@@ -60,6 +60,5 @@
 }
 
 .question-categories span {
-    background: #006bb7!important;
     margin-right: .25rem;
 }

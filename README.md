@@ -75,6 +75,7 @@ remplace par `__` (par exemple `IdentityProvider__ClientSecret`).
 | `Platform:Key`, `Platform:Name` | Identifiant technique et nom affiché de la plateforme |
 | `Platform:BaseUrl` | URL publique d'AEL (HTTPS) ; le retour de connexion est `{BaseUrl}/auth/callback` |
 | `Platform:MainSiteUrl` | Page d'accueil du produit hôte (lien de la page « accès refusé ») |
+| `Platform:AccentColor`, `Platform:HeaderColor` | Couleurs `#RRGGBB` du produit hôte (`DesignDefaultAccentColor`, `DesignDefaultHeaderColor`) ; défaut `#466594` / `#5c935a` |
 | `Platform:EmailFrom`, `Platform:EmailLogoUrl` | Expéditeur et logo des courriels (facultatif) |
 | `IdentityProvider:Authority`, `ClientId`, `ClientSecret` | Fournisseur d'identité et client OIDC |
 | `ProductApi:EligibilityApiUrl`, `EligibilityApiKey` | API d'éligibilité du produit hôte et sa clé (`X-Api-Key`) |
@@ -116,3 +117,22 @@ dotnet test
 ## Licence
 
 GNU General Public License, version 2 (voir `LICENSE`). Projet dérivé d'AssistClub.
+
+**Exception :** le logo, les icônes et les images de marque de Webbist sont © Webbist,
+tous droits réservés, et ne sont pas couverts par la GPL (voir `NOTICE`). Les fichiers
+`wwwroot/images/logo.png`, `wwwroot/images/photoDefault.jpg` et `wwwroot/favicon.*` du dépôt
+sont des images génériques de remplacement.
+
+## Déploiement IIS
+
+```powershell
+.\deploy\Deploy-IIS.ps1
+```
+
+Le script publie en Release, copie vers le site IIS (`-Destination`, par défaut
+`C:\inetpub\webbist-ael`) sans écraser `appsettings*.json`, `web.config` ni `logs`, puis vérifie
+`-HealthUrl`. Les vraies images de marque sont conservées dans `.branding\` à la racine du dépôt,
+**ignoré par Git** (ou dans `-BrandingPath`), avec la même arborescence que `wwwroot`
+(`images\logo.png`, `images\photoDefault.jpg`, `favicon.ico`, `favicon.png`); elles remplacent
+les images génériques lors du déploiement. Si ce dossier n'existe pas, les images génériques
+sont déployées.

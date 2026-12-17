@@ -22,6 +22,7 @@
     <h5>@(_answers?.Count() ?? 0) @(_answers?.Count() == 1 ? AnswerListLocalizer["AnswerCountSingularLabel"] : AnswerListLocalizer["AnswerCountPluralLabel"])</h5>
 </div>
 
+<div class="card-list">
 <RadzenDataList WrapItems="false" AllowPaging="true" Data="@_answers" TItem="AnswerApiResponse" PageSize="10"
                 PagerHorizontalAlign="HorizontalAlign.Left" ShowPagingSummary="true"
                 PagingSummaryFormat="@AnswerListLocalizer["PagingSummary"]" ShowEmptyMessage="true" 
@@ -111,7 +112,7 @@
                         <span class="author-span">@AnswerListLocalizer["ByLabel"]:</span>
                         <a href="user/@answer.User.Id">
                             <span class="author-image-span">
-                                <img src="@(answer.User.Photo ?? "images/default.jpeg")" alt="avatar" class="author-img rounded-circle">
+                                    <img src="@(answer.User.Photo ?? "images/photoDefault.jpg")" alt="avatar" class="author-img rounded-circle">
                             </span>
                             <span class="author-text-span">@answer.User.Firstname @answer.User.Lastname</span>
                         </a>
@@ -121,6 +122,7 @@
         </div>
     </Template>
 </RadzenDataList>
+</div>
 
 @code {
     [Parameter] public Guid QuestionId { get; set; }

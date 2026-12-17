@@ -14,6 +14,24 @@ public sealed class PlatformOptions
     public const string SectionName = "Platform";
 
     /// <summary>
+    /// Format accepté pour les couleurs configurables.
+    /// </summary>
+    public const string ColorPattern = "^#[0-9a-fA-F]{6}$";
+
+    private const string DefaultAccentColor = "#466594";
+    private const string DefaultHeaderColor = "#5c935a";
+
+    /// <summary>
+    /// Couleur d'accent effective (valeur par défaut si la configuration est vide).
+    /// </summary>
+    public string EffectiveAccentColor => string.IsNullOrWhiteSpace(AccentColor) ? DefaultAccentColor : AccentColor;
+
+    /// <summary>
+    /// Couleur d'en-tête effective (valeur par défaut si la configuration est vide).
+    /// </summary>
+    public string EffectiveHeaderColor => string.IsNullOrWhiteSpace(HeaderColor) ? DefaultHeaderColor : HeaderColor;
+
+    /// <summary>
     /// Clé technique de la plateforme (par exemple <c>tel</c>).
     /// </summary>
     [Required]
@@ -36,6 +54,19 @@ public sealed class PlatformOptions
     /// </summary>
     [Required]
     public string MainSiteUrl { get; set; }
+
+    /// <summary>
+    /// Couleur d'accent (boutons, liens, éléments actifs) au format <c>#RRGGBB</c>, reprise du produit hôte
+    /// (<c>DesignDefaultAccentColor</c>).
+    /// </summary>
+    [RegularExpression(ColorPattern)]
+    public string AccentColor { get; set; } = DefaultAccentColor;
+
+    /// <summary>
+    /// Couleur de l'en-tête au format <c>#RRGGBB</c>, reprise du produit hôte (<c>DesignDefaultHeaderColor</c>).
+    /// </summary>
+    [RegularExpression(ColorPattern)]
+    public string HeaderColor { get; set; } = DefaultHeaderColor;
 
     /// <summary>
     /// Adresse de l'expéditeur des courriels de notification.

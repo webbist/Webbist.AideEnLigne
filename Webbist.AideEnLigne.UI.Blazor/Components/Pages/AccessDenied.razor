@@ -7,17 +7,13 @@
 
 <PageTitle>@LoginLocalizer["AccessDeniedTitle"]</PageTitle>
 
-<style>
-    body { background-color: #201f1e; }
-</style>
-
-<RadzenCard class="rz-my-12 rz-mx-auto text-white" Style="max-width: 450px; background: #3a3937;">
-    <div class="text-center">
-        <h1 class="title">@Platform.Value.Name</h1>
-        <h3 class="py-3">@LoginLocalizer["AccessDeniedTitle"]</h3>
+<RadzenCard class="rz-my-12 rz-mx-auto" Style="max-width: 450px; padding: 0; overflow: hidden;">
+    <h1 class="title">@Platform.Value.Name</h1>
+    <div class="text-center denied-body">
+        <h5 class="pb-3">@LoginLocalizer["AccessDeniedTitle"]</h5>
         <p class="py-2">@LoginLocalizer["AccessDeniedMessage", Platform.Value.Name]</p>
-        <p class="py-2">
-            <a class="btn btn-dark" href="@Platform.Value.MainSiteUrl">@LoginLocalizer["AccessDeniedLink", Platform.Value.Name]</a>
+        <p class="py-2 mb-0">
+            <a class="btn btn-primary" href="@Platform.Value.MainSiteUrl">@LoginLocalizer["AccessDeniedLink", Platform.Value.Name]</a>
         </p>
     </div>
 </RadzenCard>

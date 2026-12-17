@@ -20,12 +20,12 @@
     <h5 class="fw-medium ms-lg-auto my-lg-auto">@(_questions?.Count() ?? 0) @(_questions?.Count() == 1 ? AllQuestionsLocalizer["QuestionCountSingularLabel"] : AllQuestionsLocalizer["QuestionCountPluralLabel"])</h5> 
 </div>
 
-<div class="questions-list border-top">
+<div class="questions-list card-list">
     <RadzenDataList WrapItems="false" AllowPaging="true" Data="@_questions" TItem="QuestionApiResponse" PageSize="15" 
                     PagerHorizontalAlign="HorizontalAlign.Left" ShowPagingSummary="true" 
                     PagingSummaryFormat="@AllQuestionsLocalizer["PagingSummary"]" ShowEmptyMessage="true" EmptyText="@AllQuestionsLocalizer["EmptyText"]">
         <Template Context="question">
-            <div class="question-card d-flex rounded-0 shadow-none mb-0 bg-transparent p-2">
+            <div class="question-card d-flex mb-0">
                 <div class="question-body">
                     <h5 class="mb-1 fw-medium">
                         <NavLink href="@($"question/{question.Id}")">@question.Title</NavLink>
@@ -35,7 +35,7 @@
                         {
                             foreach (var category in question.Categories)
                             {
-                                <span class="badge bg-secondary">@category</span>
+                                <span class="badge category-badge">@category</span>
                             }
                         }
                     </div>
@@ -45,11 +45,11 @@
                     <div class="question-footer d-flex align-items-center px-0 border-bottom-0 pb-0">
                         <div class="info-footer d-flex align-items-center justify-content-between">
                             <NavLink href="@($"user/{question.User.Id}")" class="d-block d-flex">
-                                <img src="@(question.User.Photo ?? "default.jpeg")" alt="avatar" class="user-img rounded-circle">
+                                <img src="@(question.User.Photo ?? "images/photoDefault.jpg")" alt="avatar" class="user-img rounded-circle">
                                 <h5 class="mb-0 align-content-center">@(question.User.Firstname + " " + question.User.Lastname)</h5>
                             </NavLink>
                             <small class="d-block text-end">
-                                <span class="text-black d-block lh-18">@QuestionStatusResources[question.Status]</span>
+                                <span class="chip @StatusChipClass(question.Status) mb-1">@QuestionStatusResources[question.Status]</span>
                                 <span class="d-block lh-18 fs-12">@question.CreatedAt.GetTimeAgo()</span>
                             </small>
                         </div>
@@ -82,6 +82,11 @@
     public string Categories { get; set; }
     
     private IEnumerable<QuestionApiResponse> _questions;
+
+    private static string StatusChipClass(string status) =>
+        status == QuestionStatus.Resolved.ToString() ? "chip-success"
+        : status == QuestionStatus.Pending.ToString() ? "chip-warning"
+        : string.Empty;
 
     protected override async Task OnParametersSetAsync()
     {

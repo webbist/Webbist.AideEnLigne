@@ -13,7 +13,6 @@
 }
 
 .question-categories span {
-    background: #006bb7!important;
     margin-right: .25rem;
 }
 
@@ -42,7 +41,7 @@
 .author-span {
     font-size: 13px;
     font-weight: 500;
-    color: #0d233e;
+    color: var(--ael-text);
 }
 
 .author-text-span {
@@ -50,11 +49,11 @@
 }
 
 .button-back, .button-download {
-    border-color: #006bb7;
-    color: #006bb7;
+    border-color: var(--ael-accent);
+    color: var(--ael-accent);
 }
 
 .button-back:hover, .button-download:hover {
-    background-color: #006bb7;
+    background-color: var(--ael-accent);
     color: white;
 }

@@ -34,8 +34,7 @@
 }
 
 .text-lightgray {
-    --tw-text-opacity: 1;
-    color: rgb(90 99 131 / var(--tw-text-opacity));
+    color: rgba(255, 255, 255, .8);
 }
 
 .text-xs {
@@ -43,8 +42,13 @@
     line-height: 1rem;
 }
 
+.user {
+    color: #fff !important;
+}
+
 .user:hover {
     text-decoration: none!important;
+    color: rgba(255, 255, 255, .85) !important;
 }
 
 .truncate-text {
@@ -55,11 +59,26 @@
     -webkit-line-clamp: 1;
 }
 
-.btn-outline-primary {
-    --bs-btn-color: #1b6ec2!important;
-    --bs-btn-border-color: #1b6ec2!important;
-    --bs-btn-active-bg: #1b6ec2!important;
-    --bs-btn-active-border-color: #1b6ec2!important;
+/* Boutons de la barre de recherche : contour blanc sur l'en-tête coloré. */
+.search-bar > .btn-group > .btn {
+    --bs-btn-color: #fff;
+    --bs-btn-border-color: rgba(255, 255, 255, .7);
+    --bs-btn-hover-color: var(--ael-header);
+    --bs-btn-hover-bg: #fff;
+    --bs-btn-hover-border-color: #fff;
+    --bs-btn-active-color: var(--ael-header);
+    --bs-btn-active-bg: #fff;
+    --bs-btn-active-border-color: #fff;
+}
+
+.search-bar ::deep .rz-autocomplete input {
+    background-color: #fff;
+    border-radius: 4px;
+}
+
+.filters {
+    box-shadow: var(--rz-shadow-4);
+    border: none;
 }
 
 .filters label {
