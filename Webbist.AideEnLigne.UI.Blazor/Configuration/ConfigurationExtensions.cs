@@ -6,7 +6,7 @@ namespace Webbist.AideEnLigne.UI.Blazor.Configuration;
 public static class ConfigurationExtensions
 {
     /// <summary>
-    /// Lie les sections <c>Platform</c>, <c>WebbistLogin</c> et <c>ProductApi</c> ; le démarrage est refusé
+    /// Lie les sections <c>Platform</c>, <c>IdentityProvider</c> et <c>ProductApi</c> ; le démarrage est refusé
     /// si une valeur est absente ou n'est pas une URL HTTPS absolue (HTTP toléré en développement seulement).
     /// </summary>
     /// <param name="builder">Le constructeur de l'application.</param>
@@ -24,10 +24,10 @@ public static class ConfigurationExtensions
                 "Platform:EmailLogoUrl doit être une URL HTTPS absolue.")
             .ValidateOnStart();
 
-        builder.Services.AddOptions<WebbistLoginOptions>()
-            .BindConfiguration(WebbistLoginOptions.SectionName)
+        builder.Services.AddOptions<IdentityProviderOptions>()
+            .BindConfiguration(IdentityProviderOptions.SectionName)
             .ValidateDataAnnotations()
-            .Validate(o => IsValidUrl(o.Authority, allowHttp), "WebbistLogin:Authority doit être une URL HTTPS absolue.")
+            .Validate(o => IsValidUrl(o.Authority, allowHttp), "IdentityProvider:Authority doit être une URL HTTPS absolue.")
             .ValidateOnStart();
 
         builder.Services.AddOptions<ProductApiOptions>()

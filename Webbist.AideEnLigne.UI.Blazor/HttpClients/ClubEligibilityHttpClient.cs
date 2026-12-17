@@ -15,7 +15,7 @@ public interface IClubEligibilityClient
     /// <summary>
     /// Interroge l'API d'éligibilité. Ne lève jamais d'exception : tout échec est un refus (S-42).
     /// </summary>
-    /// <param name="userId">Identifiant WMU du joueur (<c>sub</c>).</param>
+    /// <param name="userId">Identifiant du joueur (<c>sub</c>).</param>
     /// <param name="cancellationToken">Jeton d'annulation.</param>
     /// <returns>Un résultat éligible seulement sur <c>200</c> avec le contenu attendu.</returns>
     Task<ClubEligibilityResult> CheckAsync(Guid userId, CancellationToken cancellationToken = default);

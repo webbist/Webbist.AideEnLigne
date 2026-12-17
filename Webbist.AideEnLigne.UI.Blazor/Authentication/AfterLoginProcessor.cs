@@ -27,7 +27,7 @@ public sealed record AfterLoginResult(ClaimsPrincipal Principal)
 /// crée ou met à jour le profil local (clé = <c>sub</c>, C13) et construit les claims.
 /// </summary>
 /// <remarks>
-/// Le rôle ne vient jamais de l'IdP ni de TEL : <c>user</c> à la création, jamais modifié par la connexion (C4, S-41).
+/// Le rôle ne vient jamais de l'IdP ni du produit hôte : <c>user</c> à la création, jamais modifié par la connexion (C4, S-41).
 /// Aucun rapprochement par courriel (C13).
 /// </remarks>
 public sealed class AfterLoginProcessor(

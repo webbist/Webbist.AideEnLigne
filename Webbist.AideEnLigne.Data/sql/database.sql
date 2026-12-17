@@ -13,7 +13,7 @@ GO
 USE wmael;
 
 CREATE TABLE Users (
-                       -- Id = identifiant WMU (claim sub de l'IdP) : fourni par l'application, jamais généré (C13).
+                       -- Id = identifiant du fournisseur d'identité (claim sub) : fourni par l'application, jamais généré (C13).
                        Id UNIQUEIDENTIFIER PRIMARY KEY,
                        Firstname NVARCHAR(100) NOT NULL,
                        Lastname NVARCHAR(100) NOT NULL,

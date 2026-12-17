@@ -10,7 +10,7 @@ using Microsoft.IdentityModel.Protocols.OpenIdConnect;
 namespace Webbist.AideEnLigne.UI.Blazor.Authentication;
 
 /// <summary>
-/// Authentification d'AEL : client OIDC de l'IdP Webbist, cookies host-only (S-40, S-41, S-43).
+/// Authentification d'AEL : client OIDC de l'IdP, cookies host-only (S-40, S-41, S-43).
 /// </summary>
 public static class AuthenticationExtensions
 {
@@ -64,7 +64,7 @@ public static class AuthenticationExtensions
             .AddOpenIdConnect(OpenIdConnectDefaults.AuthenticationScheme, _ => { });
 
         builder.Services.AddOptions<OpenIdConnectOptions>(OpenIdConnectDefaults.AuthenticationScheme)
-            .Configure<IOptions<WebbistLoginOptions>, IWebHostEnvironment>((options, login, environment) =>
+            .Configure<IOptions<IdentityProviderOptions>, IWebHostEnvironment>((options, login, environment) =>
             {
                 var settings = login.Value;
 

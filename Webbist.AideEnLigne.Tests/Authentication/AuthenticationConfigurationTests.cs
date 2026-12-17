@@ -21,9 +21,9 @@ public class AuthenticationConfigurationTests
         ["Platform:Name"] = "Plateforme Test",
         ["Platform:BaseUrl"] = "https://ael.example",
         ["Platform:MainSiteUrl"] = "https://www.example",
-        ["WebbistLogin:Authority"] = "https://login.example",
-        ["WebbistLogin:ClientId"] = "aide-en-ligne-test",
-        ["WebbistLogin:ClientSecret"] = "not-a-real-secret",
+        ["IdentityProvider:Authority"] = "https://login.example",
+        ["IdentityProvider:ClientId"] = "aide-en-ligne-test",
+        ["IdentityProvider:ClientSecret"] = "not-a-real-secret",
         ["ProductApi:EligibilityApiUrl"] = "https://www.example/api/eligibility",
         ["ProductApi:EligibilityApiKey"] = "not-a-real-key",
         ["Hosting:ForwardedHeaders:KnownNetworks:0"] = "173.245.48.0/20"
@@ -113,7 +113,7 @@ public class AuthenticationConfigurationTests
 
     [TestMethod]
     [DataRow("Platform:Name")]
-    [DataRow("WebbistLogin:ClientSecret")]
+    [DataRow("IdentityProvider:ClientSecret")]
     [DataRow("ProductApi:EligibilityApiKey")]
     [DataRow("ProductApi:EligibilityApiUrl")]
     public void Startup_FailsWhenRequiredSettingIsMissing(string key)
@@ -129,7 +129,7 @@ public class AuthenticationConfigurationTests
     {
         // Les validateurs ValidateOnStart sont exécutés par l'hôte au démarrage ; on les déclenche ici sans le démarrer.
         _ = app.Services.GetRequiredService<IOptions<PlatformOptions>>().Value;
-        _ = app.Services.GetRequiredService<IOptions<WebbistLoginOptions>>().Value;
+        _ = app.Services.GetRequiredService<IOptions<IdentityProviderOptions>>().Value;
         _ = app.Services.GetRequiredService<IOptions<ProductApiOptions>>().Value;
     }
 
@@ -138,7 +138,7 @@ public class AuthenticationConfigurationTests
     {
         var settings = new Dictionary<string, string>(ValidSettings)
         {
-            ["WebbistLogin:Authority"] = "http://login.example"
+            ["IdentityProvider:Authority"] = "http://login.example"
         };
         using var app = Build(settings);
 
@@ -169,7 +169,7 @@ public class AuthenticationConfigurationTests
     {
         var config = new ConfigurationBuilder().AddJsonFile("appsettings.json", optional: false).Build();
 
-        Assert.IsTrue(string.IsNullOrEmpty(config["WebbistLogin:ClientSecret"]));
+        Assert.IsTrue(string.IsNullOrEmpty(config["IdentityProvider:ClientSecret"]));
         Assert.IsTrue(string.IsNullOrEmpty(config["ProductApi:EligibilityApiKey"]));
         Assert.IsFalse(config.GetSection("Google").Exists());
         Assert.IsFalse(config.GetSection("AppName").Exists());

@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations;
 namespace Webbist.AideEnLigne.UI.Blazor.Configuration;
 
 /// <summary>
-/// Configuration de l'API d'éligibilité du produit (TEL, PEL, PPEL, section <c>ProductApi</c>).
+/// Configuration de l'API d'éligibilité du produit hôte (section <c>ProductApi</c>).
 /// </summary>
 public sealed class ProductApiOptions
 {

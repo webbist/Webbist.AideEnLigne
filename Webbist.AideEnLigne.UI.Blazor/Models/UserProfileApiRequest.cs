@@ -7,7 +7,7 @@ namespace Webbist.AideEnLigne.UI.Blazor.Models;
 public class UserProfileApiRequest
 {
     /// <summary>
-    /// The unique identifier of the user (the WMU GUID, <c>sub</c>).
+    /// The unique identifier of the user (the identity provider's <c>sub</c> GUID).
     /// </summary>
     public Guid Id { get; set; }
 
