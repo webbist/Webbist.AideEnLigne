@@ -116,7 +116,12 @@ dotnet test
 
 ## Licence
 
-GNU General Public License, version 2 (voir `LICENSE`). Projet dérivé d'AssistClub.
+GNU General Public License, version 2 (voir `LICENSE`). Projet dérivé d'AssistClub
+(premier commit le 2025-03-02) ; les modifications
+de Webbist datent du 2025-06-10 (voir l'historique Git et `NOTICE`).
+
+**Marque :** Webbist est une marque de commerce enregistrée. La GPL ne donne aucun droit sur cette
+marque ni sur ses logos (voir `NOTICE`).
 
 **Exception :** le logo, les icônes et les images de marque de Webbist sont © Webbist,
 tous droits réservés, et ne sont pas couverts par la GPL (voir `NOTICE`). Les fichiers

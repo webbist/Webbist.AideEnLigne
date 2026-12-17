@@ -1,7 +1,50 @@
 Webbist.AideEnLigne
 
+1. Licence du code
+
 Le code source de ce projet est distribué sous GNU General Public License,
-version 2 (voir le fichier LICENSE).
+version 2 (voir le fichier LICENSE), sans aucune garantie. Les fichiers
+modifiés ou ajoutés par Webbist portent un en-tête qui précise la version 2.
+Le projet d'origine n'indique pas de version précise de la GPL : son fichier
+NOTICE ne contient que le texte de la GPL v2, sans mention « ou toute version
+ultérieure ». Selon l'article 9, le destinataire du code d'origine peut donc
+choisir n'importe quelle version publiée de la GPL.
+
+2. Origine et attribution (GPL v2, articles 1 et 2)
+
+Ce projet est un fork d'AssistClub, publié sous GNU General Public License
+v2 :
+
+  https://github.com/cegepst/AssistClub
+
+Le code d'origine (premier commit : 2025-03-02) reste la propriété de ses
+auteurs et demeure soumis à la GPL v2. Les droits sur le code d'origine
+n'ont pas été cédés à Webbist. Il a été développé par un étudiant du Cégep de
+Sorel-Tracy dans le cadre d'une entente de développement avec le Cégep, qui prévoit
+que les applications développées sont des applications libres soumises à la GPL.
+
+3. Modifications (GPL v2, article 2a)
+
+Les fichiers ont été modifiés par Webbist à partir du 2025-06-10, notamment :
+renommage complet du projet en Webbist.AideEnLigne et réorganisation en
+projets Data, Model, Services, API et UI.Blazor ; authentification unique
+OpenID Connect à la place de Google ; accès réservé aux propriétaires et
+responsables de clubs ; configuration par plateforme ; refonte visuelle ;
+retrait de Docker. L'historique détaillé de chaque modification, avec ses dates
+et ses auteurs, se trouve dans l'historique Git du dépôt.
+
+Les ajouts et modifications de Webbist sont © Webbist et distribués sous la
+même licence (GPL v2).
+
+4. Marque et images de marque
+
+Webbist est une marque de commerce enregistrée de son titulaire (OPIC,
+Canada). La GPL v2 ne concède aucun droit sur cette marque : le nom Webbist, les
+noms de produits Webbist et les logos ne peuvent pas être utilisés sans
+autorisation écrite préalable. « AssistClub » et ses logos appartiennent à leurs
+titulaires respectifs. Le logo, la photo par défaut et les autres éléments de
+marque fournis par Webbist demeurent sa propriété : ils ne font pas partie de
+l'application libre.
 
 Les images de marque de Webbist (logo, photo par défaut, favicon) ne font pas
 partie du dépôt : elles sont © Webbist, tous droits réservés, et ne sont pas
