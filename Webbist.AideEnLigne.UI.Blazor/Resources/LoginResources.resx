@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+            
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="PageTitle" xml:space="preserve">
+        <value>Se connecter avec votre compte</value>
+    </data>
+    <data name="SignInMessage" xml:space="preserve">
+        <value>Se connecter avec votre compte</value>
+    </data>
+    <data name="SignInButton" xml:space="preserve">
+        <value>Se connecter avec {0}</value>
+    </data>
+    <data name="AccessDeniedTitle" xml:space="preserve">
+        <value>Accès refusé</value>
+    </data>
+    <data name="AccessDeniedMessage" xml:space="preserve">
+        <value>Cette connexion n'a pas pu être complétée. Aide en ligne est réservée aux joueurs inscrits à un club de {0}. Si vous croyez qu'il s'agit d'une erreur, réessayez plus tard.</value>
+    </data>
+    <data name="AccessDeniedLink" xml:space="preserve">
+        <value>Retourner au site de {0}</value>
+    </data>
+</root>

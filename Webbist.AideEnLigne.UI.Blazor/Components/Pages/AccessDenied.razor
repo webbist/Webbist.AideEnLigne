@@ -1,0 +1,23 @@
+@page "/access-denied"
+@using Webbist.AideEnLigne.UI.Blazor.Configuration
+@using Microsoft.Extensions.Options
+
+@inject IStringLocalizer<LoginResources> LoginLocalizer
+@inject IOptions<PlatformOptions> Platform
+
+<PageTitle>@LoginLocalizer["AccessDeniedTitle"]</PageTitle>
+
+<style>
+    body { background-color: #201f1e; }
+</style>
+
+<RadzenCard class="rz-my-12 rz-mx-auto text-white" Style="max-width: 450px; background: #3a3937;">
+    <div class="text-center">
+        <h1 class="title">@Platform.Value.Name</h1>
+        <h3 class="py-3">@LoginLocalizer["AccessDeniedTitle"]</h3>
+        <p class="py-2">@LoginLocalizer["AccessDeniedMessage", Platform.Value.Name]</p>
+        <p class="py-2">
+            <a class="btn btn-dark" href="@Platform.Value.MainSiteUrl">@LoginLocalizer["AccessDeniedLink", Platform.Value.Name]</a>
+        </p>
+    </div>
+</RadzenCard>

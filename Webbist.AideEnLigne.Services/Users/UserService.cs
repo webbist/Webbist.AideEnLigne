@@ -48,7 +48,7 @@ namespace Webbist.AideEnLigne.Services.Users
         }
 
         /// <summary>
-        /// Creates a new user in the system.
+        /// Creates a new user in the system. The request carries no role: a new user is always <c>user</c>.
         /// </summary>
         /// <param name="user">The user details to create.</param>
         /// <returns>A <see cref="UserResponse"/> containing the created user details.</returns>
@@ -56,14 +56,16 @@ namespace Webbist.AideEnLigne.Services.Users
         {
             var newUser = new User
             {
-                Id = Guid.NewGuid(),
+                // L'identifiant est celui du fournisseur d'identité (sub, C13) : il n'est jamais généré ici.
+                Id = user.Id,
                 Firstname = user.Firstname,
                 Lastname = user.Lastname,
                 Email = user.Email,
                 Photo = user.Photo,
                 Club = user.Club,
                 Microsite = user.Microsite,
-                Role = user.Role.ToString().ToLower()
+                // Toute création est « user », quel que soit le rôle reçu : seul un administrateur de la base peut promouvoir en admin.
+                Role = Role.User.ToString().ToLower()
             };
 
             var createdUser = await userRepository.CreateUserAsync(newUser);
@@ -79,6 +81,30 @@ namespace Webbist.AideEnLigne.Services.Users
                 Microsite = createdUser.Microsite,
                 Role = createdUser.Role
             };
+        }
+
+        /// <summary>
+        /// Updates the profile of an existing user (names, email, photo, club and microsite).
+        /// </summary>
+        /// <remarks>
+        /// The role is never modified by this operation.
+        /// </remarks>
+        /// <param name="user">The profile to apply.</param>
+        /// <returns>
+        /// <c>true</c> if the user exists and was updated; otherwise, <c>false</c>.
+        /// </returns>
+        public async Task<bool> UpdateUserProfileAsync(UserRequest user)
+        {
+            return await userRepository.UpdateUserProfileAsync(new User
+            {
+                Id = user.Id,
+                Firstname = user.Firstname,
+                Lastname = user.Lastname,
+                Email = user.Email,
+                Photo = user.Photo,
+                Club = user.Club,
+                Microsite = user.Microsite
+            });
         }
 
         /// <summary>

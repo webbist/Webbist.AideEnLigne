@@ -46,6 +46,13 @@ namespace Webbist.AideEnLigne.Data.Repositories
         Task<User> CreateUserAsync(User user);
 
         /// <summary>
+        /// Updates the profile fields of an existing user (names, email, photo, club and microsite). The role is never modified.
+        /// </summary>
+        /// <param name="user">The profile to apply, identified by <see cref="User.Id"/>.</param>
+        /// <returns><c>true</c> if the user exists and was updated; otherwise, <c>false</c>.</returns>
+        Task<bool> UpdateUserProfileAsync(User user);
+
+        /// <summary>
         /// Retrieves a user by their ID.
         /// </summary>
         /// <param name="id">The ID of the user.</param>

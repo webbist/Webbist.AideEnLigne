@@ -1,0 +1,128 @@
+@page "/user"
+@page "/user/{UserId:guid}"
+@using System.Security.Claims
+@using Webbist.AideEnLigne.UI.Blazor.HttpClients
+@using Webbist.AideEnLigne.UI.Blazor.Models
+@using Microsoft.AspNetCore.Authorization
+@using Microsoft.AspNetCore.Components.Authorization
+@using Webbist.AideEnLigne.UI.Blazor.Components.Profile
+@using Webbist.AideEnLigne.UI.Blazor.Extensions
+
+@rendermode InteractiveServer
+@attribute [Authorize]
+
+@inject UserHttpClient UserHttpClient
+@inject QuestionHttpClient QuestionHttpClient
+@inject AnswerHttpClient AnswerHttpClient
+@inject IStringLocalizer<ProfileResources> ProfileLocalizer
+@inject AuthenticationStateProvider AuthenticationStateProvider
+
+<PageTitle>@ProfileLocalizer["PageTitle"]</PageTitle>
+
+<h4>@ProfileLocalizer["PageTitle"]</h4>
+@if (_user != null)
+{
+    <style>
+        ul[role=tablist] {
+            flex-wrap: wrap;
+        }
+    </style>
+    <RadzenTabs>
+        <Tabs>
+            <RadzenTabsItem Text="@ProfileLocalizer["TabProfileLabel"]">
+                <RadzenCard class="rz-mx-auto mb-2">
+                    <RadzenStack Orientation="Orientation.Vertical" AlignItems="AlignItems.Center" Wrap="FlexWrap.Wrap" Gap="1rem" class="rz-p-4">
+                        <RadzenImage Path="@_user.Photo" Style="width: 100px; height: 100px; border-radius: 50%;" class="mx-auto mx-sm-0"/>
+                        <div class="d-flex flex-wrap">
+                            <RadzenColumn class="me-5">
+                                <RadzenText TextStyle="TextStyle.Overline" class="rz-display-flex rz-mt-2 rz-my-0">
+                                    @ProfileLocalizer["FullnameLabel"]:
+                                </RadzenText>
+                                <RadzenText TextStyle="TextStyle.Body1">@_user.Fullname</RadzenText>
+                                <RadzenText TextStyle="TextStyle.Overline" class="rz-display-flex rz-mt-4 rz-mb-0">
+                                    @ProfileLocalizer["ClubLabel"]:
+                                </RadzenText>
+                                <RadzenText TextStyle="TextStyle.Body1">@_user.Club</RadzenText>
+                            </RadzenColumn>
+                            <RadzenColumn>
+                                <RadzenText TextStyle="TextStyle.Overline" class="rz-display-flex rz-mt-2 rz-my-0">
+                                    @ProfileLocalizer["EmailLabel"]:
+                                </RadzenText>
+                                <RadzenText TextStyle="TextStyle.Body1">@_user.Email</RadzenText>
+                                <RadzenText TextStyle="TextStyle.Overline" class="rz-display-flex rz-mt-4 rz-mb-0">
+                                    @ProfileLocalizer["MicrositeLabel"]:
+                                </RadzenText>
+                                <NavLink class="text-decoration-underline" href="@_user.Microsite" target="_blank">
+                                    <RadzenText TextStyle="TextStyle.Body1">
+                                        @_user.Microsite
+                                        <i class="bi bi-box-arrow-up-right ms-1"></i>
+                                    </RadzenText>
+                                </NavLink>
+                            </RadzenColumn>
+                        </div>
+                    </RadzenStack>
+                </RadzenCard>
+                <RadzenCardGroup Responsive="true" class="gap-3">
+                    <RadzenCard Variant="Variant.Filled">
+                        <div class="d-flex">
+                            <RadzenIcon Icon="quiz" class="my-auto fs-2 rounded-circle bg-success text-white p-4" />
+                            <h5 class="me-2 my-auto info-label">@ProfileLocalizer["CreatedQuestionsLabel"]:</h5>
+                            <h5 class="my-auto">@(_questions?.Count() ?? 0)</h5>
+                        </div>
+                    </RadzenCard>
+                    <RadzenCard Variant="Variant.Filled">
+                        <div class="d-flex">
+                            <RadzenIcon Icon="forum" class="my-auto fs-2 rounded-circle bg-primary text-white p-4"/>
+                            <h5 class="me-2 my-auto info-label">@ProfileLocalizer["AnsweredQuestionsLabel"]:</h5>
+                            <h5 class="my-auto">@(_answers?.Count() ?? 0)</h5>
+                        </div>
+                    </RadzenCard>
+                </RadzenCardGroup>
+            </RadzenTabsItem>
+            <RadzenTabsItem Text="@ProfileLocalizer["TabActivityLabel"]">
+                <UserQuestionList UserId="_user.Id" UserQuestions="_questions" UserAnswers="_answers"/>
+            </RadzenTabsItem>
+            <AuthorizeView>
+                <Authorized Context="auth">
+                    @if (auth.UserIsAuthor(_user.Id))
+                    {
+                        <RadzenTabsItem Text="@ProfileLocalizer["TabSettingsLabel"]">
+                            <UserSettings UserId="@_user.Id" IsAdmin="@auth.UserIsAdmin()"/>
+                        </RadzenTabsItem>
+                    }
+                </Authorized>
+            </AuthorizeView>
+        </Tabs>
+    </RadzenTabs>
+} else
+{
+    <p>@Localizer["Loading"]</p>
+}
+
+@code {
+    [Parameter] public Guid UserId { get; set; }
+    private UserViewModel _user;
+    private IEnumerable<QuestionApiResponse> _questions;
+    private IEnumerable<AnswerApiResponse> _answers;
+    
+    protected override async Task OnInitializedAsync()
+    {
+        if (UserId != Guid.Empty)
+        {
+            _user = await UserHttpClient.GetUserByIdAsync(UserId);
+        }
+        else
+        {
+            var authState = await AuthenticationStateProvider.GetAuthenticationStateAsync();
+            var userIdClaim = authState.User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            if (!Guid.TryParse(userIdClaim, out var currentUserId)) return;
+            _user = await UserHttpClient.GetUserByIdAsync(currentUserId);
+        }
+        
+        if (_user != null)
+        {
+            _questions = await QuestionHttpClient.GetQuestionsByUserIdAsync(_user.Id);
+            _answers = await AnswerHttpClient.GetAnswersByUserIdAsync(_user.Id);
+        }
+    }
+}

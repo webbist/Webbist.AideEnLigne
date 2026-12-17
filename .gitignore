@@ -7,3 +7,13 @@ riderModule.iml
 
 .vs
 *.user
+
+# Secrets et configuration locale (dépôt public, S-65)
+appsettings.*.local.json
+.env
+*.pfx
+*.p12
+*.pem
+*.key
+*.pubxml
+secrets.json

@@ -1,0 +1,27 @@
+@page "/login"
+@using Webbist.AideEnLigne.UI.Blazor.Authentication
+@using Microsoft.AspNetCore.Authentication
+@using Microsoft.AspNetCore.Authentication.OpenIdConnect
+@using Microsoft.AspNetCore.WebUtilities
+
+<h3>Login</h3>
+
+@code {
+    [CascadingParameter]
+    public HttpContext httpContext { get; set; }
+
+    [SupplyParameterFromQuery]
+    public string ReturnUrl { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        // Seule une adresse locale est conservée (S-43) ; elle est revalidée au retour.
+        var returnUrl = LocalUrl.OrHome(ReturnUrl);
+        var authProperties = new AuthenticationProperties
+        {
+            RedirectUri = QueryHelpers.AddQueryString("/after-login", "returnUrl", returnUrl)
+        };
+        var result = TypedResults.Challenge(authProperties, [OpenIdConnectDefaults.AuthenticationScheme]);
+        await result.ExecuteAsync(httpContext);
+    }
+}

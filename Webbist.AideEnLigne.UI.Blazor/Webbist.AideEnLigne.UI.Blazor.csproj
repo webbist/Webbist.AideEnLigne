@@ -1,0 +1,175 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <Nullable>disable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <UserSecretsId>d7a0c5c4-5a52-4a43-9a3e-3c0e5b6f2a11</UserSecretsId>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <PackageReference Include="Microsoft.AspNetCore.Authentication.OpenIdConnect" Version="10.0.16" />
+      <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
+      <PackageReference Include="Radzen.Blazor" Version="6.5.2" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <EmbeddedResource Update="Resources\Resources.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+        <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+      <EmbeddedResource Update="Resources\NavBarResources.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+        <LastGenOutput>NavBarResources.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+      <EmbeddedResource Update="Resources\NavMenuResources.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+        <LastGenOutput>NavMenuResources.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+      <EmbeddedResource Update="Resources\AskQuestionResources.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+        <LastGenOutput>AskQuestionResources.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+      <EmbeddedResource Update="Resources\ProfileResources.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+        <LastGenOutput>ProfileResources.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+      <EmbeddedResource Update="Resources\AllQuestionsResources.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+        <LastGenOutput>AllQuestionsResources.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+      <EmbeddedResource Update="Resources\QuestionResources.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+        <LastGenOutput>QuestionResources.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+      <EmbeddedResource Update="Resources\DateTimeResources.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+        <LastGenOutput>DateTimeResources.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+      <EmbeddedResource Update="Resources\AnswerFormResources.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+        <LastGenOutput>AnswerFormResources.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+      <EmbeddedResource Update="Resources\AnswerListResources.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+        <LastGenOutput>AnswerListResources.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+      <EmbeddedResource Update="Resources\QuestionStatusResources.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+        <LastGenOutput>QuestionStatusResources.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+      <EmbeddedResource Update="Resources\QuestionVisibilityResources.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+        <LastGenOutput>QuestionVisibilityResources.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+      <EmbeddedResource Update="Resources\UserAnswerListResources.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+        <LastGenOutput>UserAnswerListResources.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+      <EmbeddedResource Update="Resources\UserQuestionListResources.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+        <LastGenOutput>UserQuestionListResources.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+      <EmbeddedResource Update="Resources\UserSettingsResources.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+        <LastGenOutput>UserSettingsResources.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+      <EmbeddedResource Update="Resources\CategoryInputResources.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+        <LastGenOutput>CategoryInputResources.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+      <EmbeddedResource Update="Resources\LoginResources.resx">
+        <Generator>ResXFileCodeGenerator</Generator>
+        <LastGenOutput>LoginResources.Designer.cs</LastGenOutput>
+      </EmbeddedResource>
+    </ItemGroup>
+
+    <ItemGroup>
+      <Compile Update="Resources\Resources.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>Resources.resx</DependentUpon>
+      </Compile>
+      <Compile Update="Resources\NavBarResources.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>NavBarResources.resx</DependentUpon>
+      </Compile>
+      <Compile Update="Resources\NavMenuResources.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>NavMenuResources.resx</DependentUpon>
+      </Compile>
+      <Compile Update="Resources\AskQuestionResources.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>AskQuestionResources.resx</DependentUpon>
+      </Compile>
+      <Compile Update="Resources\ProfileResources.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>ProfileResources.resx</DependentUpon>
+      </Compile>
+      <Compile Update="Resources\AllQuestionsResources.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>AllQuestionsResources.resx</DependentUpon>
+      </Compile>
+      <Compile Update="Resources\QuestionResources.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>QuestionResources.resx</DependentUpon>
+      </Compile>
+      <Compile Update="Resources\DateTimeResources.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>DateTimeResources.resx</DependentUpon>
+      </Compile>
+      <Compile Update="Resources\AnswerFormResources.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>AnswerFormResources.resx</DependentUpon>
+      </Compile>
+      <Compile Update="Resources\AnswerListResources.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>AnswerListResources.resx</DependentUpon>
+      </Compile>
+      <Compile Update="Resources\QuestionStatusResources.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>QuestionStatusResources.resx</DependentUpon>
+      </Compile>
+      <Compile Update="Resources\QuestionVisibilityResources.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>QuestionVisibilityResources.resx</DependentUpon>
+      </Compile>
+      <Compile Update="Resources\UserAnswerListResources.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>UserAnswerListResources.resx</DependentUpon>
+      </Compile>
+      <Compile Update="Resources\UserQuestionListResources.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>UserQuestionListResources.resx</DependentUpon>
+      </Compile>
+      <Compile Update="Resources\UserSettingsResources.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>UserSettingsResources.resx</DependentUpon>
+      </Compile>
+      <Compile Update="Resources\CategoryInputResources.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>CategoryInputResources.resx</DependentUpon>
+      </Compile>
+      <Compile Update="Resources\LoginResources.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>LoginResources.resx</DependentUpon>
+      </Compile>
+    </ItemGroup>
+
+</Project>

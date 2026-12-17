@@ -40,6 +40,13 @@ namespace Webbist.AideEnLigne.Services.Users
         /// <param name="user">The user details to create.</param>
         /// <returns>A <see cref="UserResponse"/> containing the created user details.</returns>
         Task<UserResponse> CreateUserAsync(UserRequest user);
+
+        /// <summary>
+        /// Updates the profile of an existing user (names, email, photo, club and microsite). The role is never modified.
+        /// </summary>
+        /// <param name="user">The profile to apply.</param>
+        /// <returns><c>true</c> if the user exists and was updated; otherwise, <c>false</c>.</returns>
+        Task<bool> UpdateUserProfileAsync(UserRequest user);
     
         /// <summary>
         /// Retrieves a user by their ID.

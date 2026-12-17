@@ -1,0 +1,42 @@
+@page "/after-login"
+@using Webbist.AideEnLigne.UI.Blazor.Authentication
+@using Microsoft.AspNetCore.Authentication
+@using Microsoft.AspNetCore.Authentication.Cookies
+
+@inject AfterLoginProcessor Processor
+@inject NavigationManager NavigationManager
+
+<h3>AfterLogin</h3>
+
+@code {
+    [CascadingParameter]
+    public HttpContext httpContext { get; set; }
+
+    [SupplyParameterFromQuery]
+    public string ReturnUrl { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        // Identité reçue de l'IdP, conservée dans le cookie temporaire seulement.
+        var external = await httpContext.AuthenticateAsync(AuthenticationExtensions.ExternalScheme);
+        if (!external.Succeeded || external.Principal == null)
+        {
+            NavigationManager.NavigateTo(AuthenticationExtensions.SignInPath);
+            return;
+        }
+
+        var result = await Processor.ProcessAsync(external.Principal, httpContext.RequestAborted);
+
+        // L'identité de l'IdP n'est jamais conservée, qu'elle soit acceptée ou non.
+        await httpContext.SignOutAsync(AuthenticationExtensions.ExternalScheme);
+
+        if (!result.Succeeded)
+        {
+            NavigationManager.NavigateTo(AuthenticationExtensions.AccessDeniedPath);
+            return;
+        }
+
+        await httpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, result.Principal);
+        NavigationManager.NavigateTo(LocalUrl.OrHome(ReturnUrl));
+    }
+}

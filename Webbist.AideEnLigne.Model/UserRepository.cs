@@ -91,6 +91,39 @@ namespace Webbist.AideEnLigne.Model
         }
 
         /// <summary>
+        /// Updates the profile fields of an existing user. The role is never modified.
+        /// </summary>
+        /// <param name="user">The profile to apply, identified by <see cref="User.Id"/>.</param>
+        /// <returns><c>true</c> if the user exists and was updated; otherwise, <c>false</c>.</returns>
+        /// <exception cref="DbUpdateException">
+        /// Thrown if an error occurs while saving (for example an email already used by another user).
+        /// </exception>
+        public async Task<bool> UpdateUserProfileAsync(User user)
+        {
+            try
+            {
+                var existing = await db.Users.FindAsync(user.Id);
+                if (existing == null)
+                    return false;
+
+                existing.Firstname = user.Firstname;
+                existing.Lastname = user.Lastname;
+                existing.Email = user.Email;
+                existing.Photo = user.Photo;
+                existing.Club = user.Club;
+                existing.Microsite = user.Microsite;
+
+                await db.SaveChangesAsync();
+                return true;
+            }
+            catch (DbUpdateException ex)
+            {
+                logger.LogError(ex, "An error occurred while updating the profile of user {Id}.", user.Id);
+                throw;
+            }
+        }
+
+        /// <summary>
         /// Retrieves a user by their ID.
         /// </summary>
         /// <param name="id">The ID of the user.</param>

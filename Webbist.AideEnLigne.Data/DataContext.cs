@@ -189,7 +189,7 @@ namespace Webbist.AideEnLigne.Data
 
                 entity.HasIndex(e => e.Email, "UQ__Users__A9D105341BD98AD9").IsUnique();
 
-                entity.Property(e => e.Id).HasDefaultValueSql("(newid())");
+                entity.Property(e => e.Id).ValueGeneratedNever();
                 entity.Property(e => e.Club).HasMaxLength(100);
                 entity.Property(e => e.Email)
                     .HasMaxLength(100)

@@ -53,8 +53,8 @@ pour lancer l'environnement localement ou sur un serveur.
       pour correspondre à celui défini précédemment.
     - Le script SQL de création de la base de données se trouve dans `sql/database.sql` et initialise les tables principales.
 ---
-2. **Configuration de l'API (AssistClub.API)** :
-Dans le projet AssistClub.API, ouvrez le fichier `appsettings.json` 
+2. **Configuration de l'API (Webbist.AideEnLigne.API)** :
+Dans le projet Webbist.AideEnLigne.API, ouvrez le fichier `appsettings.json` 
 et modifiez la chaîne de connexion pour correspondre à celle définie dans 
 le fichier `docker-compose.yml`.
 - Exemple de chaîne de connexion :
@@ -90,8 +90,8 @@ le fichier `docker-compose.yml`.
      - Si vous utilisez un service de messagerie SendGrid, assurez-vous 
        de reemplacer `ApiKey` par la clé API fournie par le service.
 ---
-3. **Configuration du frontend (AssistClub.UI.Blazor)** :
-Dans le projet AssistClub.UI.Blazor, ouvrez le fichier `appsettings.json` 
+3. **Configuration du frontend (Webbist.AideEnLigne.UI.Blazor)** :
+Dans le projet Webbist.AideEnLigne.UI.Blazor, ouvrez le fichier `appsettings.json` 
 et modifiez les champs de la section "Google" pour correspondre à votre configuration OAuth de Google :
      ```json
      "Google": {
@@ -121,7 +121,7 @@ et modifiez les champs de la section "Google" pour correspondre à votre configu
 ---
 3. **Lancer le frontend Blazor** : Ouvrez un terminal dans la racine et exécutez la commande suivante :
    ```bash
-   cd AssistClub.UI.Blazor
+   cd Webbist.AideEnLigne.UI.Blazor
    dotnet run
    ```
    L'application sera accessible à l'adresse suivante : http://localhost:5192

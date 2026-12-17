@@ -1,0 +1,6 @@
+@Webbist.AideEnLigne.API_HostAddress = http://localhost:5284
+
+GET {{Webbist.AideEnLigne.API_HostAddress}}/v1/user/00000000-0000-0000-0000-000000000000
+Accept: application/json
+
+###

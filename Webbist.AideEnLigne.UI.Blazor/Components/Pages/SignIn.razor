@@ -1,0 +1,34 @@
+@page "/sign-in"
+@using Webbist.AideEnLigne.UI.Blazor.Authentication
+@using Webbist.AideEnLigne.UI.Blazor.Configuration
+@using Microsoft.AspNetCore.WebUtilities
+@using Microsoft.Extensions.Options
+
+@inject IStringLocalizer<LoginResources> LoginLocalizer
+@inject IOptions<PlatformOptions> Platform
+
+<PageTitle>@LoginLocalizer["PageTitle"]</PageTitle>
+
+<style>
+    body { background-color: #201f1e; }
+</style>
+
+<RadzenCard class="rz-my-12 rz-mx-auto text-white" Style="max-width: 450px; background: #3a3937;">
+    <div class="text-center">
+        <h1 class="title">@Platform.Value.Name</h1>
+        <h3 class="py-3">@LoginLocalizer["SignInMessage"]</h3>
+        <p class="py-2">
+            @* Navigation complète obligatoire : la navigation améliorée ne peut pas suivre la redirection vers l'IdP (autre origine). *@
+            <a class="btn btn-dark" href="@LoginUrl" data-enhanced-nav="false">@LoginLocalizer["SignInButton", Platform.Value.Name]</a>
+        </p>
+    </div>
+</RadzenCard>
+
+@code {
+    [SupplyParameterFromQuery]
+    public string ReturnUrl { get; set; }
+
+    private string LoginUrl => LocalUrl.IsLocal(ReturnUrl)
+        ? QueryHelpers.AddQueryString("login", "returnUrl", ReturnUrl)
+        : "login";
+}

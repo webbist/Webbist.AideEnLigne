@@ -20,19 +20,39 @@ using MimeKit;
 using MimeKit.Text;
 using SendGrid;
 using SendGrid.Helpers.Mail;
+using System.Net;
 using Webbist.AideEnLigne.Data;
 using Webbist.AideEnLigne.Data.Repositories;
 
 namespace Webbist.AideEnLigne.Services.Notifications
 {
     /// <summary>
-    /// Handles sending notification emails for AssistClub platform events (questions, answers, updates).
+    /// Handles sending notification emails for platform events (questions, answers, updates).
     /// </summary>
-    /// <param name="configuration">Application configuration for email settings.</param>
+    /// <param name="configuration">Application configuration for email settings and platform identity (<c>Platform:*</c>).</param>
     /// <param name="userRepository">Repository for accessing user and notification preferences.</param>
     public class Notification(IConfiguration configuration, IUserRepository userRepository)
     {
         #region Methods
+        private string WebsiteName => configuration["Platform:Name"];
+
+        private string EmailFrom => configuration["Platform:EmailFrom"];
+
+        private string QuestionUrl => $"{configuration["Platform:BaseUrl"]?.TrimEnd('/')}/question";
+
+        /// <summary>
+        /// Adds the platform logo at the top of the message when <c>Platform:EmailLogoUrl</c> is configured.
+        /// </summary>
+        /// <param name="body">The HTML body of the message.</param>
+        /// <returns>The body, preceded by the logo if configured.</returns>
+        private string WithLogo(string body)
+        {
+            var logoUrl = configuration["Platform:EmailLogoUrl"];
+            if (string.IsNullOrWhiteSpace(logoUrl))
+                return body;
+
+            return $@"<p><img src=""{WebUtility.HtmlEncode(logoUrl)}"" alt=""{WebUtility.HtmlEncode(WebsiteName)}"" style=""max-height:60px;"" /></p>{body}";
+        }
         /// <summary>
         /// Sends an email using SMTP based on configuration.
         /// </summary>
@@ -43,12 +63,12 @@ namespace Webbist.AideEnLigne.Services.Notifications
             try
             {
                 var email = new MimeMessage();
-                email.From.Add(MailboxAddress.Parse(configuration["EmailSettings:From"]));
+                email.From.Add(MailboxAddress.Parse(EmailFrom));
                 email.To.Add(MailboxAddress.Parse(emailRequest.To));
                 email.Subject = emailRequest.Subject;
                 email.Body = new TextPart(TextFormat.Html)
                 {
-                    Text = emailRequest.Body
+                    Text = WithLogo(emailRequest.Body)
                 };
 
                 using var smtp = new SmtpClient();
@@ -80,11 +100,11 @@ namespace Webbist.AideEnLigne.Services.Notifications
             {
                 var apiKey = configuration["EmailSettings:ApiKey"];
                 var client = new SendGridClient(apiKey);
-                var from = new EmailAddress(configuration["EmailSettings:From"]);
+                var from = new EmailAddress(EmailFrom);
                 var subject = emailRequest.Subject;
                 var to = new EmailAddress(emailRequest.To);
                 var plainTextContent = string.Empty;
-                var htmlContent = emailRequest.Body;
+                var htmlContent = WithLogo(emailRequest.Body);
                 var msg = MailHelper.CreateSingleEmail(from, to, subject, plainTextContent, htmlContent);
                 var response = await client.SendEmailAsync(msg);
                 return response.IsSuccessStatusCode;
@@ -121,8 +141,8 @@ namespace Webbist.AideEnLigne.Services.Notifications
         /// </exception>
         public async Task SendEmailOnCreate(Question createdQuestion)
         {
-            var url = configuration["WebsiteSettings:QuestionUrl"];
-            var websiteName = configuration["WebsiteSettings:Name"];
+            var url = QuestionUrl;
+            var websiteName = WebsiteName;
             var author = await userRepository.GetUserByIdAsync(createdQuestion.UserId)
                          ?? throw new ArgumentException($"User with ID {createdQuestion.UserId} not found.");
 
@@ -172,8 +192,8 @@ namespace Webbist.AideEnLigne.Services.Notifications
         /// </exception>
         public async Task SendEmailOnUpdateQuestion(Question updatedQuestion)
         {
-            var url = configuration["WebsiteSettings:QuestionUrl"];
-            var websiteName = configuration["WebsiteSettings:Name"];
+            var url = QuestionUrl;
+            var websiteName = WebsiteName;
             var author = await userRepository.GetUserByIdAsync(updatedQuestion.UserId)
                          ?? throw new ArgumentException($"User with ID {updatedQuestion.UserId} not found.");
 
@@ -202,7 +222,7 @@ namespace Webbist.AideEnLigne.Services.Notifications
                     Subject = "Votre question a été modifiée par un administrateur",
                     Body = @$"
                        <p>Bonjour {author.Firstname},</p>
-                       <p>Votre question sur AssistClub a été modifiée par un administrateur :</p>
+                       <p>Votre question sur {websiteName} a été modifiée par un administrateur :</p>
                        <p><strong>{updatedQuestion.Title}</strong></p>
                        <p>Vous pouvez voir les modifications apportées ici :</p>
                        <p><a href=""{url}/{updatedQuestion.Id}"">👉 Voir ma question mise à jour</a></p>
@@ -227,8 +247,8 @@ namespace Webbist.AideEnLigne.Services.Notifications
         /// </exception>
         public async Task SendEmailOnUpdateAnswer(Answer updatedAnswer)
         {
-            var url = configuration["WebsiteSettings:QuestionUrl"];
-            var websiteName = configuration["WebsiteSettings:Name"];
+            var url = QuestionUrl;
+            var websiteName = WebsiteName;
             var author = await userRepository.GetUserByIdAsync(updatedAnswer.UserId)
                          ?? throw new ArgumentException($"User with ID {updatedAnswer.UserId} not found.");
 
@@ -283,8 +303,8 @@ namespace Webbist.AideEnLigne.Services.Notifications
         /// </exception>
         public async Task SendEmailOnNewAnswer(Answer answer)
         {
-            var url = configuration["WebsiteSettings:QuestionUrl"];
-            var websiteName = configuration["WebsiteSettings:Name"];
+            var url = QuestionUrl;
+            var websiteName = WebsiteName;
             var author = await userRepository.GetUserByIdAsync(answer.Question.UserId)
                          ?? throw new ArgumentException($"User with ID {answer.Question.UserId} not found.");
 
@@ -337,8 +357,8 @@ namespace Webbist.AideEnLigne.Services.Notifications
         /// </exception>
         public async Task SendEmailOnOfficialAnswer(Answer answer)
         {
-            var url = configuration["WebsiteSettings:QuestionUrl"];
-            var websiteName = configuration["WebsiteSettings:Name"];
+            var url = QuestionUrl;
+            var websiteName = WebsiteName;
             var author = await userRepository.GetUserByIdAsync(answer.Question.UserId)
                          ?? throw new ArgumentException($"User with ID {answer.Question.UserId} not found.");
 
@@ -364,7 +384,7 @@ namespace Webbist.AideEnLigne.Services.Notifications
                 emailTasks.Add(SendEmailAsync(new EmailRequest
                 {
                     To = author.Email,
-                    Subject = "Réponse officielle à votre question dans AssistClub",
+                    Subject = $"Réponse officielle à votre question dans {websiteName}",
                     Body = @$"
                         <p>Bonjour {author.Firstname},</p>
                         <p>Une réponse officielle a été publiée pour votre question :</p>
