@@ -26,7 +26,7 @@ Aucune contribution n'est prévue vers le dépôt d'origine. La licence GPL v2 s
 | `Webbist.AideEnLigne.API` | API REST (utilisateurs, questions, réponses, catégories, fichiers, notifications) |
 | `Webbist.AideEnLigne.Services` | Logique applicative et envoi des courriels |
 | `Webbist.AideEnLigne.Model` | Dépôts (accès aux données) |
-| `Webbist.AideEnLigne.Data` | Entités, `DbContext` et script SQL (`sql/database.sql`) |
+| `Webbist.AideEnLigne.Data` | Entités, `DbContext` et scripts SQL (`SqlServer/`) |
 | `Webbist.AideEnLigne.Tests` | Tests MSTest |
 
 ### Connexion et accès
@@ -58,9 +58,18 @@ Aucune contribution n'est prévue vers le dépôt d'origine. La licence GPL v2 s
 
 ## Base de données
 
-Exécutez `Webbist.AideEnLigne.Data/sql/database.sql` sur votre instance SQL Server. Le script crée la base
-(`wmael` par défaut ; adaptez le nom au besoin, une base par plateforme) et les tables. Il n'y a pas de migration
-Entity Framework.
+Une base par plateforme (`wmael_tel`, `wmael_pel`, `wmael_ppel`). Les scripts de `Webbist.AideEnLigne.Data/SqlServer/`
+sont numérotés dans l'ordre d'exécution, chacun dans la base indiquée en en-tête :
+
+| Étape | Script | Connecté à |
+|---|---|---|
+| 1 | `01-create-database.<plateforme>.sql` | `master` |
+| 2 | `02-schema.sql` (commun à toutes les plateformes) | la base de la plateforme |
+| 3 | `03-create-user.<plateforme>.sql` (compte `wmael_<plateforme>_app`, facultatif en local) | la base de la plateforme |
+
+En local, laissez `@Pool` vide à l'étape 1. Les scripts ne suppriment rien (pour repartir à zéro, supprimez la base
+vous-même). Pour une nouvelle plateforme, copiez les scripts `01` et `03` d'une plateforme existante et changez le nom.
+Il n'y a pas de migration Entity Framework.
 
 ## Configuration
 
@@ -127,6 +136,51 @@ marque ni sur ses logos (voir `NOTICE`).
 tous droits réservés, et ne sont pas couverts par la GPL (voir `NOTICE`). Les fichiers
 `wwwroot/images/logo.png`, `wwwroot/images/photoDefault.jpg` et `wwwroot/favicon.*` du dépôt
 sont des images génériques de remplacement.
+
+## Déploiement Azure (App Service)
+
+Deux App Service (Windows, .NET 10) par plateforme : l'**interface** (publique, `ael.<domaine du produit>`) et l'**API**
+(privée). Exemple pour Tennis en Ligne : `ael.tennisenligne.ca`, base `wmael_tel`.
+
+**Avant de commencer** (sinon la connexion ne peut pas aboutir) : l'IdP (`login.webbist.com`) est déployé avec
+`Clients:aide-en-ligne-tel` (`RedirectUri` = `https://ael.tennisenligne.ca/auth/callback`, `Secret`) ; TEL expose
+`ClubEligibilityService.svc` et `PlayerPhotoService.svc` en production avec sa clé d'API ; la chaîne `wmu` de l'IdP est en place.
+
+1. **Base** : exécuter les scripts `SqlServer/01-create-database.tel.sql`, `02-schema.sql` puis `03-create-user.tel.sql`
+   (voir la section Base de données) après avoir renseigné le mot de passe de `wmael_tel_app` (à ranger dans Key Vault,
+   secret `sql-wmael-tel`).
+2. **API privée** : l'API n'a pas d'authentification. Mettre l'interface en intégration de réseau virtuel (sous-réseau avec
+   point de terminaison de service `Microsoft.Web`), puis, sur l'App Service de l'API, n'autoriser que ce sous-réseau
+   (restrictions d'accès, règle par défaut « Deny »). `Api:BaseUrl` de l'interface = URL `https://….azurewebsites.net` de l'API.
+3. **Paramètres d'application** (secrets en références Key Vault `@Microsoft.KeyVault(SecretUri=…)`, identité managée avec
+   le rôle *Key Vault Secrets User*) :
+
+   | App Service | Paramètre | Valeur |
+   |---|---|---|
+   | Interface | `Platform__Key`, `Platform__Name`, `Platform__BaseUrl`, `Platform__MainSiteUrl` | `tel`, nom affiché, `https://ael.tennisenligne.ca`, site du produit |
+   | Interface | `Platform__AccentColor`, `Platform__HeaderColor`, `Platform__EmailFrom`, `Platform__EmailLogoUrl` | thème et courriels du produit |
+   | Interface | `IdentityProvider__Authority`, `IdentityProvider__ClientId` | `https://login.webbist.com`, `aide-en-ligne-tel` |
+   | Interface | `IdentityProvider__ClientSecret` | **Key Vault** (le même que `Clients:aide-en-ligne-tel:Secret` de l'IdP) |
+   | Interface | `ProductApi__EligibilityApiUrl` | `https://api.tennisenligne.ca/AideEnLigne/ClubEligibilityService.svc` |
+   | Interface | `ProductApi__EligibilityApiKey` | **Key Vault** (`ApiKey:AideEnLigne` de TEL) |
+   | Interface | `Api__BaseUrl` | URL privée de l'API |
+   | Interface | `AllowedHosts` | `ael.tennisenligne.ca` |
+   | API | `ConnectionStrings__DefaultConnection` | **Key Vault** (compte `wmael_tel_app`) |
+   | API | `EmailSettings__*`, `Platform__*` | SMTP ou SendGrid (`ApiKey` en Key Vault), identité du produit |
+
+4. **Publication** : Visual Studio → Publier (Azure App Service) pour chacun des deux projets. Pour l'API, ne pas activer
+   « Supprimer les fichiers supplémentaires » ni *Run From Package* : les pièces jointes sont écrites dans `uploads\`
+   à côté de l'application (et à sauvegarder).
+5. **Domaine** : domaine personnalisé `ael.tennisenligne.ca` sur l'interface, TXT `asuid` et certificat géré par App Service.
+   Dans Cloudflare : CNAME proxifié vers `….azurewebsites.net`, SSL *Full (strict)*, HSTS, contournement du cache pour
+   `/auth/callback`. Restreindre l'accès de l'interface aux plages Cloudflare (S-55).
+6. **IP sortantes** : relever les IP sortantes de l'interface (*Networking → Outbound addresses*, ou une NAT Gateway si l'on veut une IP fixe)
+   et les ajouter en règle « Allow » avant le blocage géographique de la zone `webbist.com` (IdP) et dans la règle de
+   la zone `tennisenligne.ca` qui protège `ClubEligibilityService.svc` (S-53, S-54).
+7. **Vérifier** : `https://ael.tennisenligne.ca/sign-in` répond ; une connexion complète (AEL → IdP → login TEL → bridge →
+   AEL) arrive connectée avec le club et la photo ; un joueur non éligible arrive sur `/access-denied` ; les journaux ne
+   contiennent ni `code`, ni `state`, ni clé d'API. Si le navigateur boucle en redirections, l'App Service n'est pas reconnu
+   comme proxy : ajouter son adresse de pair à `Hosting__ForwardedHeaders__KnownNetworks__22` (voir les plages d'`appsettings.json`).
 
 ## Déploiement IIS
 

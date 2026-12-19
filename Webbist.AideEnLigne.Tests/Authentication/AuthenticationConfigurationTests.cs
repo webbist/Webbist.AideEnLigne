@@ -103,6 +103,23 @@ public class AuthenticationConfigurationTests
     }
 
     [TestMethod]
+    public async Task Oidc_RedirectUriComesFromPlatformBaseUrlNotFromTheRequest()
+    {
+        var settings = new Dictionary<string, string>(ValidSettings) { ["Platform:BaseUrl"] = "https://ael.example/" };
+        using var app = Build(settings);
+        var oidc = app.Services.GetRequiredService<IOptionsMonitor<OpenIdConnectOptions>>().Get(OpenIdConnectDefaults.AuthenticationScheme);
+        var message = new Microsoft.IdentityModel.Protocols.OpenIdConnect.OpenIdConnectMessage { RedirectUri = "http://internal-host/auth/callback" };
+        var context = new RedirectContext(new DefaultHttpContext(), new Microsoft.AspNetCore.Authentication.AuthenticationScheme("oidc", null, typeof(OpenIdConnectHandler)), oidc, new Microsoft.AspNetCore.Authentication.AuthenticationProperties())
+        {
+            ProtocolMessage = message
+        };
+
+        await oidc.Events.RedirectToIdentityProvider(context);
+
+        Assert.AreEqual("https://ael.example/auth/callback", message.RedirectUri);
+    }
+
+    [TestMethod]
     public void ForwardedHeaders_TrustOnlyConfiguredNetworksAndHost()
     {
         using var app = Build(ValidSettings);

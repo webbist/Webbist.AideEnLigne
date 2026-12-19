@@ -41,7 +41,12 @@ builder.Services.AddScoped<CategoryHttpClient>();
 builder.Services.AddScoped<AfterLoginProcessor>();
 
 // Pas de redirection suivie : une redirection de l'API d'éligibilité est un échec (S-42).
-builder.Services.AddHttpClient<IClubEligibilityClient, ClubEligibilityHttpClient>(client => client.Timeout = ClubEligibilityHttpClient.Timeout)
+// User-Agent explicite : Cloudflare (Browser Integrity Check) peut bloquer les clients sans User-Agent.
+builder.Services.AddHttpClient<IClubEligibilityClient, ClubEligibilityHttpClient>(client =>
+    {
+        client.Timeout = ClubEligibilityHttpClient.Timeout;
+        client.DefaultRequestHeaders.UserAgent.ParseAdd("Webbist-AideEnLigne/1.0");
+    })
     .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false });
 builder.Services.AddServerSideBlazor()
     .AddHubOptions(options =>

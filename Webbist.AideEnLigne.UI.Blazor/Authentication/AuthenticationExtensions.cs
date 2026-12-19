@@ -78,9 +78,10 @@ public static class AuthenticationExtensions
             .AddOpenIdConnect(OpenIdConnectDefaults.AuthenticationScheme, _ => { });
 
         builder.Services.AddOptions<OpenIdConnectOptions>(OpenIdConnectDefaults.AuthenticationScheme)
-            .Configure<IOptions<IdentityProviderOptions>, IWebHostEnvironment>((options, login, environment) =>
+            .Configure<IOptions<IdentityProviderOptions>, IOptions<PlatformOptions>, IWebHostEnvironment>((options, login, platform, environment) =>
             {
                 var settings = login.Value;
+                var callbackUrl = platform.Value.BaseUrl?.TrimEnd('/') + CallbackPath;
 
                 options.Authority = settings.Authority;
                 options.ClientId = settings.ClientId;
@@ -114,6 +115,12 @@ public static class AuthenticationExtensions
 
                 options.Events = new OpenIdConnectEvents
                 {
+                    // redirect_uri fixé par la configuration : il ne dépend pas du schéma vu derrière Cloudflare et App Service (S-56).
+                    OnRedirectToIdentityProvider = context =>
+                    {
+                        context.ProtocolMessage.RedirectUri = callbackUrl;
+                        return Task.CompletedTask;
+                    },
                     OnAccessDenied = context => RedirectToAccessDenied(context),
                     OnRemoteFailure = context => RedirectToAccessDenied(context)
                 };
