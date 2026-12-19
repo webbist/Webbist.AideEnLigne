@@ -121,13 +121,25 @@ public static class AuthenticationExtensions
                         context.ProtocolMessage.RedirectUri = callbackUrl;
                         return Task.CompletedTask;
                     },
-                    OnAccessDenied = context => RedirectToAccessDenied(context),
-                    OnRemoteFailure = context => RedirectToAccessDenied(context)
+                    OnAccessDenied = context =>
+                    {
+                        CreateLogger(context.HttpContext).LogWarning("Connexion refusée : l'IdP a renvoyé access_denied.");
+                        return RedirectToAccessDenied(context);
+                    },
+                    OnRemoteFailure = context =>
+                    {
+                        // Le message décrit l'erreur (corrélation, invalid_client, jeton invalide…) sans jeton ni code.
+                        CreateLogger(context.HttpContext).LogError(context.Failure, "Connexion refusée : échec du retour de l'IdP ({ErrorType}).", context.Failure?.GetType().Name);
+                        return RedirectToAccessDenied(context);
+                    }
                 };
             });
 
         return builder;
     }
+
+    private static ILogger CreateLogger(HttpContext httpContext) =>
+        httpContext.RequestServices.GetRequiredService<ILoggerFactory>().CreateLogger(typeof(AuthenticationExtensions).FullName);
 
     private static Task RedirectToAccessDenied(HandleRequestContext<RemoteAuthenticationOptions> context)
     {

@@ -101,7 +101,8 @@ public sealed class AfterLoginProcessor(
         }
         catch (Exception e) when (e is HttpRequestException or NotSupportedException or System.Text.Json.JsonException)
         {
-            logger.LogError("Connexion refusée : recherche du profil impossible pour {UserId} ({ErrorType}).", userId, e.GetType().Name);
+            // L'exception (code HTTP ou cause réseau) est nécessaire pour distinguer API injoignable, 401/403 et 500.
+            logger.LogError(e, "Connexion refusée : recherche du profil impossible pour {UserId} ({ErrorType}, StatusCode={StatusCode}).", userId, e.GetType().Name, (e as HttpRequestException)?.StatusCode);
             return AfterLoginResult.Denied;
         }
 

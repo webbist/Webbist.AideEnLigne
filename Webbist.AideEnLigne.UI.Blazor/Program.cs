@@ -31,7 +31,13 @@ builder.Services.AddRazorComponents()
 builder.Services.AddRadzenComponents();
 builder.Services.AddLocalization();
 
-builder.Services.AddScoped(sp => new HttpClient { BaseAddress = new Uri(builder.Configuration["Api:BaseUrl"]) });
+builder.Services.AddScoped(sp =>
+{
+    var client = new HttpClient { BaseAddress = new Uri(builder.Configuration["Api:BaseUrl"]) };
+    // Cloudflare (Browser Integrity Check) peut répondre 403 aux clients sans User-Agent.
+    client.DefaultRequestHeaders.UserAgent.ParseAdd("Webbist-AideEnLigne/1.0");
+    return client;
+});
 builder.Services.AddScoped<UserHttpClient>();
 builder.Services.AddScoped<QuestionHttpClient>();
 builder.Services.AddScoped<AnswerHttpClient>();

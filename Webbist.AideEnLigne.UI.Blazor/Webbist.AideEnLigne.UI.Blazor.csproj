@@ -172,4 +172,17 @@
       </Compile>
     </ItemGroup>
 
+    <!-- Proprietary branding images (outside the repo, see .gitignore): copied over wwwroot in the publish output (Web Deploy, dotnet publish). -->
+    <PropertyGroup>
+        <BrandingPath Condition="'$(BrandingPath)' == ''">$([MSBuild]::NormalizeDirectory('$(MSBuildProjectDirectory)', '..', '.branding'))</BrandingPath>
+    </PropertyGroup>
+
+    <Target Name="ApplyBranding" AfterTargets="ComputeAndCopyFilesToPublishDirectory" Condition="Exists('$(BrandingPath)') And '$(PublishDir)' != ''">
+        <ItemGroup>
+            <_BrandingFile Include="$(BrandingPath)**\*" />
+        </ItemGroup>
+        <Copy SourceFiles="@(_BrandingFile)" DestinationFiles="@(_BrandingFile->'$(PublishDir)wwwroot\%(RecursiveDir)%(Filename)%(Extension)')" />
+        <Message Importance="high" Text="Branding images applied from $(BrandingPath)" />
+    </Target>
+
 </Project>
