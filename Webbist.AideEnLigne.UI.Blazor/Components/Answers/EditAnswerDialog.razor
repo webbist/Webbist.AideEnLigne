@@ -70,11 +70,6 @@
         {
             if (_fileContent != null && !string.IsNullOrEmpty(_fileName))
             {
-                if (!string.IsNullOrEmpty(Answer.AttachmentName))
-                {
-                    await FileHttpClient.DeleteFileAsync(Answer.AttachmentName);
-                }
-
                 var base64 = _fileContent.Substring(_fileContent.IndexOf(",") + 1);
                 var cleanedBytes = Convert.FromBase64String(base64);
                 var content = new MultipartFormDataContent

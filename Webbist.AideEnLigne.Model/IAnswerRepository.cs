@@ -70,5 +70,12 @@ namespace Webbist.AideEnLigne.Data.Repositories
         /// Returns <c>true</c> if the deletion was successful; otherwise, <c>false</c>.
         /// </returns>
         Task<bool> DeleteAnswerAsync(Guid id);
+
+        /// <summary>
+        /// Gets the attachment name of an answer.
+        /// </summary>
+        /// <param name="id">The unique identifier of the answer.</param>
+        /// <returns>The attachment name, or <c>null</c> if the answer has none or does not exist.</returns>
+        Task<string> GetAttachmentNameAsync(Guid id);
     }
 }

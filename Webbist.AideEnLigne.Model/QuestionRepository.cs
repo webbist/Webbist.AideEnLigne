@@ -153,6 +153,31 @@ namespace Webbist.AideEnLigne.Model
             db.Questions.Remove(question);
             return await db.SaveChangesAsync() == 1;
         }
+
+        /// <summary>
+        /// Lists the attachment names of a question and of all its answers.
+        /// </summary>
+        /// <param name="questionId">The ID of the question.</param>
+        /// <returns>The non-empty attachment names.</returns>
+        public async Task<List<string>> GetAttachmentNamesAsync(Guid questionId)
+        {
+            var ofQuestion = await db.Questions.Where(q => q.Id == questionId).Select(q => q.AttachmentName).ToListAsync();
+            var ofAnswers = await db.Answers.Where(a => a.QuestionId == questionId).Select(a => a.AttachmentName).ToListAsync();
+            return [.. ofQuestion.Concat(ofAnswers).Where(n => !string.IsNullOrEmpty(n))];
+        }
+
+        /// <summary>
+        /// Among the given attachment names, finds those still referenced by a question or an answer.
+        /// </summary>
+        /// <param name="names">The attachment names to look for.</param>
+        /// <returns>The names that are still in use.</returns>
+        public async Task<HashSet<string>> GetUsedAttachmentNamesAsync(IEnumerable<string> names)
+        {
+            var wanted = names.ToList();
+            var inQuestions = await db.Questions.Where(q => wanted.Contains(q.AttachmentName)).Select(q => q.AttachmentName).ToListAsync();
+            var inAnswers = await db.Answers.Where(a => wanted.Contains(a.AttachmentName)).Select(a => a.AttachmentName).ToListAsync();
+            return [.. inQuestions.Concat(inAnswers)];
+        }
         #endregion
     }
 }

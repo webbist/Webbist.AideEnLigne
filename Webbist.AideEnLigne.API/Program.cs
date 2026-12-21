@@ -17,11 +17,13 @@ using Microsoft.AspNetCore.OData;
 using Webbist.AideEnLigne.Data;
 using Webbist.AideEnLigne.Model;
 using Webbist.AideEnLigne.Services;
+using Webbist.AideEnLigne.Services.Files;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.WebHost.UseUrls("http://*:5284");
 
 builder.Services.AddServices();
+builder.Services.AddSingleton<IAttachmentStore>(new AttachmentStore(Path.Combine(builder.Environment.ContentRootPath, "uploads")));
 builder.Services.AddModel();
 builder.Services.AddData(builder.Configuration);
 

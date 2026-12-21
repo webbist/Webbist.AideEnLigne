@@ -14,6 +14,7 @@
 
 using Webbist.AideEnLigne.Data;
 using Webbist.AideEnLigne.Data.Repositories;
+using Webbist.AideEnLigne.Services.Files;
 using Webbist.AideEnLigne.Services.Notifications;
 using Webbist.AideEnLigne.Services.Questions;
 using Webbist.AideEnLigne.Services.Security;
@@ -22,7 +23,7 @@ using Webbist.AideEnLigne.Services.Users;
 namespace Webbist.AideEnLigne.Services.Answers
 {
     /// <inheritdoc/>
-    public class AnswerService(IAnswerRepository answerRepository, Notification notification) : IAnswerService
+    public class AnswerService(IAnswerRepository answerRepository, Notification notification, AttachmentCleaner attachmentCleaner) : IAnswerService
     {
         #region Methods
         /// <summary>
@@ -43,6 +44,8 @@ namespace Webbist.AideEnLigne.Services.Answers
             {
                 throw new ArgumentException($"Answer content exceeds the maximum character limit of {AnswerRequest.ContentMaxLength}.");
             }
+
+            AttachmentRules.EnsureEmptyOrValid(answerRequest.AttachmentName);
 
             var answer = new Answer
             {
@@ -158,6 +161,8 @@ namespace Webbist.AideEnLigne.Services.Answers
             {
                 throw new ArgumentException($"Answer content exceeds the maximum character limit of {AnswerRequest.ContentMaxLength}.");
             }
+            AttachmentRules.EnsureEmptyOrValid(answerRequest.AttachmentName);
+            var previousAttachment = await answerRepository.GetAttachmentNameAsync(id);
             var updatedAnswer = new Answer
             {
                 Id = id,
@@ -169,6 +174,8 @@ namespace Webbist.AideEnLigne.Services.Answers
             var result = await answerRepository.UpdateAnswerAsync(updatedAnswer);
             if (result)
             {
+                if (previousAttachment != updatedAnswer.AttachmentName)
+                    await attachmentCleaner.DeleteIfUnusedAsync([previousAttachment]);
                 await notification.SendEmailOnUpdateAnswer(updatedAnswer);
             }
             return result;
@@ -183,7 +190,11 @@ namespace Webbist.AideEnLigne.Services.Answers
         /// </returns>
         public async Task<bool> DeleteAnswerAsync(Guid answerId)
         {
-            return await answerRepository.DeleteAnswerAsync(answerId);
+            var attachment = await answerRepository.GetAttachmentNameAsync(answerId);
+            var deleted = await answerRepository.DeleteAnswerAsync(answerId);
+            if (deleted)
+                await attachmentCleaner.DeleteIfUnusedAsync([attachment]);
+            return deleted;
         }
         #endregion
     }

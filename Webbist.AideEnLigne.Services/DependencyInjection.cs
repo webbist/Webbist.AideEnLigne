@@ -15,6 +15,7 @@
 using Microsoft.Extensions.DependencyInjection;
 using Webbist.AideEnLigne.Services.Answers;
 using Webbist.AideEnLigne.Services.AnswerVotes;
+using Webbist.AideEnLigne.Services.Files;
 using Webbist.AideEnLigne.Services.Notifications;
 using Webbist.AideEnLigne.Services.Questions;
 using Webbist.AideEnLigne.Services.Users;
@@ -35,6 +36,7 @@ namespace Webbist.AideEnLigne.Services
         public static IServiceCollection AddServices(this IServiceCollection services)
         {
             services.AddScoped<Notification>();
+            services.AddScoped<AttachmentCleaner>();
 
             services.AddScoped<IUserService, UserService>();
             services.AddScoped<IQuestionService, QuestionService>();

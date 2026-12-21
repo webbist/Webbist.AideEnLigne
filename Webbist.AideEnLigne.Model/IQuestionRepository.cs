@@ -57,5 +57,19 @@ namespace Webbist.AideEnLigne.Data.Repositories
         /// <param name="id">The ID of the question to delete.</param>
         /// <returns><c>true</c> if the deletion was successful; otherwise, <c>false</c>.</returns>
         Task<bool> DeleteQuestionAsync(Guid id);
+
+        /// <summary>
+        /// Lists the attachment names of a question and of all its answers.
+        /// </summary>
+        /// <param name="questionId">The ID of the question.</param>
+        /// <returns>The non-empty attachment names.</returns>
+        Task<List<string>> GetAttachmentNamesAsync(Guid questionId);
+
+        /// <summary>
+        /// Among the given attachment names, finds those still referenced by a question or an answer.
+        /// </summary>
+        /// <param name="names">The attachment names to look for.</param>
+        /// <returns>The names that are still in use.</returns>
+        Task<HashSet<string>> GetUsedAttachmentNamesAsync(IEnumerable<string> names);
     }
 }

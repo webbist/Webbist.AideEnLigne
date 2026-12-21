@@ -16,6 +16,7 @@ using System.Linq.Expressions;
 using Microsoft.EntityFrameworkCore;
 using Webbist.AideEnLigne.Data;
 using Webbist.AideEnLigne.Data.Repositories;
+using Webbist.AideEnLigne.Services.Files;
 using Webbist.AideEnLigne.Services.Notifications;
 using Webbist.AideEnLigne.Services.Security;
 using Webbist.AideEnLigne.Services.Users;
@@ -23,7 +24,7 @@ using Webbist.AideEnLigne.Services.Users;
 namespace Webbist.AideEnLigne.Services.Questions
 {
     /// <inheritdoc/>
-    public class QuestionService(IQuestionRepository questionRepository, Notification notification, ICategoryRepository categoryRepository) : IQuestionService
+    public class QuestionService(IQuestionRepository questionRepository, Notification notification, ICategoryRepository categoryRepository, AttachmentCleaner attachmentCleaner) : IQuestionService
     {
         #region Methods
         /// <summary>
@@ -52,6 +53,8 @@ namespace Webbist.AideEnLigne.Services.Questions
             {
                 throw new ArgumentException($"Question content exceeds the maximum character limit of {QuestionRequest.ContentMaxLength}.");
             }
+
+            AttachmentRules.EnsureEmptyOrValid(questionRequest.AttachmentName);
 
             var categories = new List<Category>();
             foreach (var catName in questionRequest.Categories.Distinct(StringComparer.OrdinalIgnoreCase))
@@ -207,6 +210,9 @@ namespace Webbist.AideEnLigne.Services.Questions
                 throw new ArgumentException($"Question content exceeds the maximum character limit of {QuestionRequest.ContentMaxLength}.");
             }
 
+            AttachmentRules.EnsureEmptyOrValid(questionRequest.AttachmentName);
+            var previousAttachment = (await questionRepository.GetQuestionByIdAsync(id))?.AttachmentName;
+
             var question = new Question
             {
                 Id = id,
@@ -225,6 +231,8 @@ namespace Webbist.AideEnLigne.Services.Questions
             var result = await questionRepository.UpdateQuestionAsync(question);
             if (result)
             {
+                if (previousAttachment != question.AttachmentName)
+                    await attachmentCleaner.DeleteIfUnusedAsync([previousAttachment]);
                 await notification.SendEmailOnUpdateQuestion(question);
             }
             return result;
@@ -239,7 +247,11 @@ namespace Webbist.AideEnLigne.Services.Questions
         /// </returns>
         public async Task<bool> DeleteQuestionAsync(Guid id)
         {
-            return await questionRepository.DeleteQuestionAsync(id);
+            var attachments = await questionRepository.GetAttachmentNamesAsync(id);
+            var deleted = await questionRepository.DeleteQuestionAsync(id);
+            if (deleted)
+                await attachmentCleaner.DeleteIfUnusedAsync(attachments);
+            return deleted;
         }
         #endregion
     }

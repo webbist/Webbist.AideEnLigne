@@ -38,9 +38,4 @@ public class FileApiRouting
     /// Endpoint for downloading a file.
     /// </summary>
     public const string DownloadFileRoute = $"{Base}/download";
-    
-    /// <summary>
-    /// Endpoint for deleting a file.
-    /// </summary>
-    public static string DeleteFileRoute(string filename) => $"{Base}/delete/{filename}";
 }

@@ -14,7 +14,6 @@
 @inject NotificationService NotificationService
 @inject TooltipService TooltipService
 @inject IConfiguration Configuration
-@inject FileHttpClient FileHttpClient
 @inject AuthenticationStateProvider AuthenticationStateProvider
 @inject AnswerVoteHttpClient AnswerVoteHttpClient
 
@@ -71,7 +70,7 @@
 
                                     <button class="btn btn-outline-danger btn-sm"
                                             title="@AnswerListLocalizer["DeleteAnswerButton"]"
-                                            @onclick="@(() => ConfirmDelete(answer.Id, answer.AttachmentName))">
+                                            @onclick="@(() => ConfirmDelete(answer.Id))">
                                         <i class="bi bi-trash"></i>
                                     </button>
                                 </div>
@@ -237,7 +236,7 @@
         TooltipService.Close();
     }
     
-    private async Task ConfirmDelete(Guid answerId, string attachmentName)
+    private async Task ConfirmDelete(Guid answerId)
     {
         var confirmed = await DialogService.Confirm(
             AnswerListLocalizer["DeleteAnswerConfirmMessage"],
@@ -246,21 +245,16 @@
 
         if (confirmed == true)
         {
-            await DeleteAnswer(answerId, attachmentName);
+            await DeleteAnswer(answerId);
         }
     }
     
-    private async Task DeleteAnswer(Guid answerId, string attachmentName)
+    private async Task DeleteAnswer(Guid answerId)
     {
         var success = await AnswerHttpClient.DeleteAnswerAsync(answerId);
 
         if (success)
         {
-            if (!string.IsNullOrEmpty(attachmentName))
-            {
-                var deleteSuccess= await FileHttpClient.DeleteFileAsync(attachmentName);
-                if (!deleteSuccess) Console.WriteLine("File not found or could not be deleted.");
-            }
             await RefreshAsync();
             await OfficialStatusChanged.InvokeAsync();
             NotificationService.Notify(new NotificationMessage

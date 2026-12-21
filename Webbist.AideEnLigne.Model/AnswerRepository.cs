@@ -165,6 +165,16 @@ namespace Webbist.AideEnLigne.Model
             }
             return result == 1;
         }
+
+        /// <summary>
+        /// Gets the attachment name of an answer.
+        /// </summary>
+        /// <param name="id">The unique identifier of the answer.</param>
+        /// <returns>The attachment name, or <c>null</c> if the answer has none or does not exist.</returns>
+        public async Task<string> GetAttachmentNameAsync(Guid id)
+        {
+            return await db.Answers.Where(a => a.Id == id).Select(a => a.AttachmentName).FirstOrDefaultAsync();
+        }
         #endregion
     }
 }
