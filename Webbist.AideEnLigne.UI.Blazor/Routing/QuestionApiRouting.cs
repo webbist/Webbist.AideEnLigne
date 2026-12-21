@@ -38,6 +38,11 @@ public static class QuestionApiRouting
     /// Endpoint for retrieving all questions.
     /// </summary>
     public const string GetAllRoute = $"{Base}/all";
+
+    /// <summary>
+    /// Endpoint for searching questions with typed criteria and paging.
+    /// </summary>
+    public const string SearchRoute = $"{Base}/search";
     
     /// <summary>
     /// Endpoint for retrieving a question by its ID.

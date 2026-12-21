@@ -12,6 +12,8 @@
 // You should have received a copy of the GNU General Public License
 // along with this program; if not, see <https://www.gnu.org/licenses/old-licenses/gpl-2.0.html>.
 
+using System.Globalization;
+using Microsoft.AspNetCore.WebUtilities;
 using Webbist.AideEnLigne.UI.Blazor.Components.Enums;
 using Webbist.AideEnLigne.UI.Blazor.Routing;
 using Webbist.AideEnLigne.UI.Blazor.Models;
@@ -135,77 +137,81 @@ public class QuestionHttpClient(HttpClient http)
         }
     }
 
-    public async Task<IEnumerable<QuestionApiResponse>> GetQuestionsFilteredAsync(QuestionVisibility visibility,
-                                                                                  string search)
+    /// <summary>
+    /// Retrieves the few questions that best match a text, to suggest them while the user types.
+    /// </summary>
+    /// <param name="search">The text to look for in titles and contents.</param>
+    /// <returns>The matching public questions; otherwise, <c>null</c> in case of an error.</returns>
+    public async Task<IEnumerable<QuestionApiResponse>> GetSuggestedQuestionsAsync(string search)
     {
-        return await GetQuestionsFilteredAsync(visibility, search, null, null, null, null);
+        var page = await SearchQuestionsAsync(QuestionVisibility.Public, search, null, null, null, null, 1, 10);
+        return page?.Items;
     }
 
     /// <summary>
-    /// Sends a request to retrieve questions filtered by visibility, search term, and date range.
+    /// Retrieves one page of questions filtered by visibility, search term, date range, statuses and categories.
     /// </summary>
+    /// <remarks>
+    /// Every value is sent as an encoded query-string parameter and bound by the API: nothing is interpreted as a query expression.
+    /// </remarks>
     /// <param name="visibility">The visibility filter for questions (<c>public</c> or <c>private</c>).</param>
     /// <param name="search">The search term to filter questions by title or content.</param>
-    /// <param name="from">The start date for filtering questions.</param>
-    /// <param name="to">The end date for filtering questions.</param>
+    /// <param name="from">The first day (inclusive) of the creation date range.</param>
+    /// <param name="to">The last day (inclusive) of the creation date range.</param>
     /// <param name="statuses">A list of statuses to filter questions by.</param>
     /// <param name="categories">A list of categories to filter questions by.</param>
+    /// <param name="page">The 1-based page number.</param>
+    /// <param name="pageSize">The number of questions per page.</param>
     /// <returns>
-    /// A collection of <see cref="QuestionApiResponse"/> entities if successful; otherwise, <c>null</c> in case of an error.
+    /// A <see cref="PagedApiResponse{T}"/> of <see cref="QuestionApiResponse"/> if successful; otherwise, <c>null</c> in case of an error.
     /// </returns>
-    public async Task<IEnumerable<QuestionApiResponse>> GetQuestionsFilteredAsync(QuestionVisibility visibility,
-                                                                                  string search,
-                                                                                  DateTime? from,
-                                                                                  DateTime? to,
-                                                                                  List<string> statuses,
-                                                                                  List<string> categories)
+    public async Task<PagedApiResponse<QuestionApiResponse>> SearchQuestionsAsync(QuestionVisibility visibility,
+                                                                                 string search,
+                                                                                 DateTime? from,
+                                                                                 DateTime? to,
+                                                                                 IEnumerable<string> statuses,
+                                                                                 IEnumerable<string> categories,
+                                                                                 int page,
+                                                                                 int pageSize)
     {
         try
         {
-            var filters = new List<string>
-            {
-                $"Visibility eq '{visibility}'"
-            };
-
-            if (!string.IsNullOrWhiteSpace(search))
-            {
-                var lowerSearch = search.ToLower();
-                filters.Add($"(contains(tolower(Title),'{lowerSearch}') or contains(tolower(Content),'{lowerSearch}'))");
-            }
-
-            if (from.HasValue)
-            {
-                var fromDate = from.Value.ToString("yyyy-MM-dd");
-                filters.Add($"CreatedAt ge {fromDate}");
-            }
-
-            if (to.HasValue)
-            {
-                var toDate = to.Value.ToString("yyyy-MM-dd");
-                filters.Add($"CreatedAt le {toDate}");
-            }
-            
-            if (statuses is { Count: > 0 })
-            {
-                var statusFilters = statuses.Select(s => $"Status eq '{s}'");
-                filters.Add($"({string.Join(" or ", statusFilters)})");
-            }
-            
-            if (categories is { Count: > 0 })
-            {
-                var catFilters = categories.Select(cat => $"Categories/any(c: c eq '{cat}')");
-                filters.Add($"({string.Join(" or ", catFilters)})");
-            }
-
-            var filterQuery = string.Join(" and ", filters);
-            var url = $"{QuestionApiRouting.GetAllRoute}?$orderby=CreatedAt desc&$filter={filterQuery}";
-            var result = await http.GetFromJsonAsync<IEnumerable<QuestionApiResponse>>(url);
-            return result;
+            var url = BuildSearchUrl(visibility, search, from, to, statuses, categories, page, pageSize);
+            return await http.GetFromJsonAsync<PagedApiResponse<QuestionApiResponse>>(url);
         }
         catch (Exception e)
         {
-            Console.WriteLine($"Error getting filtered questions: {e.Message}");
+            Console.WriteLine($"Error searching questions: {e.Message}");
             return null;
         }
+    }
+
+    private static string BuildSearchUrl(QuestionVisibility visibility,
+                                          string search,
+                                          DateTime? from,
+                                          DateTime? to,
+                                          IEnumerable<string> statuses,
+                                          IEnumerable<string> categories,
+                                          int page,
+                                          int pageSize)
+    {
+        var query = new List<KeyValuePair<string, string>>
+        {
+            new("visibility", visibility.ToString()),
+            new("page", page.ToString(CultureInfo.InvariantCulture)),
+            new("pageSize", pageSize.ToString(CultureInfo.InvariantCulture))
+        };
+
+        if (!string.IsNullOrWhiteSpace(search))
+            query.Add(new("query", search));
+        if (from.HasValue)
+            query.Add(new("from", from.Value.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)));
+        if (to.HasValue)
+            query.Add(new("to", to.Value.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)));
+
+        query.AddRange((statuses ?? []).Select(s => new KeyValuePair<string, string>("statuses", s)));
+        query.AddRange((categories ?? []).Select(c => new KeyValuePair<string, string>("categories", c)));
+
+        return QueryHelpers.AddQueryString(QuestionApiRouting.SearchRoute, query);
     }
 }

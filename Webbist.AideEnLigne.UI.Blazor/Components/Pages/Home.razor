@@ -17,11 +17,11 @@
 
 <div class="d-lg-flex">
     <h2>@AllQuestionsLocalizer["PageTitle"]</h2>
-    <h5 class="fw-medium ms-lg-auto my-lg-auto">@(_questions?.Count() ?? 0) @(_questions?.Count() == 1 ? AllQuestionsLocalizer["QuestionCountSingularLabel"] : AllQuestionsLocalizer["QuestionCountPluralLabel"])</h5> 
+    <h5 class="fw-medium ms-lg-auto my-lg-auto">@_totalCount @(_totalCount == 1 ? AllQuestionsLocalizer["QuestionCountSingularLabel"] : AllQuestionsLocalizer["QuestionCountPluralLabel"])</h5> 
 </div>
 
 <div class="questions-list card-list">
-    <RadzenDataList WrapItems="false" AllowPaging="true" Data="@_questions" TItem="QuestionApiResponse" PageSize="15" 
+    <RadzenDataList @ref="_list" WrapItems="false" AllowPaging="true" Data="@_questions" Count="@_totalCount" LoadData="@LoadQuestions" TItem="QuestionApiResponse" PageSize="@PageSize" 
                     PagerHorizontalAlign="HorizontalAlign.Left" ShowPagingSummary="true" 
                     PagingSummaryFormat="@AllQuestionsLocalizer["PagingSummary"]" ShowEmptyMessage="true" EmptyText="@AllQuestionsLocalizer["EmptyText"]">
         <Template Context="question">
@@ -81,7 +81,11 @@
     [SupplyParameterFromQuery(Name = "categories")]
     public string Categories { get; set; }
     
+    private const int PageSize = 20;
+
+    private RadzenDataList<QuestionApiResponse> _list;
     private IEnumerable<QuestionApiResponse> _questions;
+    private int _totalCount;
 
     private static string StatusChipClass(string status) =>
         status == QuestionStatus.Resolved.ToString() ? "chip-success"
@@ -90,18 +94,30 @@
 
     protected override async Task OnParametersSetAsync()
     {
-        var search = Query;
+        // Une nouvelle recherche repart de la première page ; le premier chargement est déclenché par la liste elle-même.
+        if (_list != null)
+            await _list.FirstPage(true);
+    }
+
+    private async Task LoadQuestions(LoadDataArgs args)
+    {
         DateTime? fromDate = DateTime.TryParse(From, out var fromParsed) ? fromParsed : null;
         DateTime? toDate = DateTime.TryParse(To, out var toParsed) ? toParsed : null;
         var statusList = Status?.Split(',', StringSplitOptions.RemoveEmptyEntries).ToList();
         var categoryList = Categories?.Split(',', StringSplitOptions.RemoveEmptyEntries).ToList();
+        var page = (args.Skip ?? 0) / PageSize + 1;
 
-        _questions = await QuestionHttpClient.GetQuestionsFilteredAsync(
+        var result = await QuestionHttpClient.SearchQuestionsAsync(
             QuestionVisibility.Public,
-            search,
+            Query,
             fromDate,
             toDate,
             statusList,
-            categoryList);
+            categoryList,
+            page,
+            PageSize);
+
+        _questions = result?.Items ?? [];
+        _totalCount = result?.TotalCount ?? 0;
     }
 }

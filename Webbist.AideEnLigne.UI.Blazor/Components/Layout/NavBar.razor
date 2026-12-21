@@ -163,7 +163,7 @@
     {
         if (args.Filter.Length > 3)
         {
-            _suggestedQuestions = await QuestionHttpClient.GetQuestionsFilteredAsync(QuestionVisibility.Public, args.Filter);
+            _suggestedQuestions = await QuestionHttpClient.GetSuggestedQuestionsAsync(args.Filter);
         }
     }
 }

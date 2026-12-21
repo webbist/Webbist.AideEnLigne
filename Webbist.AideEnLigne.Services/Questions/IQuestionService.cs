@@ -49,6 +49,13 @@ namespace Webbist.AideEnLigne.Services.Questions
         /// An <see cref="IQueryable{T}"/> of <see cref="QuestionResponse"/> containing the questions.
         /// </returns>
         Task<IQueryable<QuestionResponse>> GetQuestionsAsync();
+
+        /// <summary>
+        /// Searches the questions with typed criteria and returns one page of results with the total count.
+        /// </summary>
+        /// <param name="request">The search criteria and paging.</param>
+        /// <returns>A <see cref="PagedResponse{T}"/> of <see cref="QuestionResponse"/>.</returns>
+        Task<PagedResponse<QuestionResponse>> SearchQuestionsAsync(QuestionSearchRequest request);
     
         /// <summary>
         /// Retrieves a question by its unique identifier including the user who submitted it.

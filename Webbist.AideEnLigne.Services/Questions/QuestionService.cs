@@ -12,6 +12,8 @@
 // You should have received a copy of the GNU General Public License
 // along with this program; if not, see <https://www.gnu.org/licenses/old-licenses/gpl-2.0.html>.
 
+using System.Linq.Expressions;
+using Microsoft.EntityFrameworkCore;
 using Webbist.AideEnLigne.Data;
 using Webbist.AideEnLigne.Data.Repositories;
 using Webbist.AideEnLigne.Services.Notifications;
@@ -99,28 +101,51 @@ namespace Webbist.AideEnLigne.Services.Questions
         public async Task<IQueryable<QuestionResponse>> GetQuestionsAsync()
         {
             var questions = await questionRepository.GetQuestions();
-            return questions.Select(q => new QuestionResponse
-            {
-                Id = q.Id,
-                User = new UserResponse
-                {
-                    Id = q.User.Id,
-                    Firstname = q.User.Firstname,
-                    Lastname = q.User.Lastname,
-                    Photo = q.User.Photo,
-                    Club = q.User.Club,
-                    Microsite = q.User.Microsite
-                },
-                Title = q.Title,
-                Content = q.Content,
-                CreatedAt = q.CreatedAt,
-                Visibility = q.Visibility,
-                UpdatedAt = q.UpdatedAt,
-                Status = q.Status,
-                AttachmentName = q.AttachmentName,
-                Categories = q.Categories.Select(c => c.Name).ToList()
-            }).AsQueryable();
+            return questions.Select(ToResponse);
         }
+
+        /// <summary>
+        /// Searches the questions with typed criteria and returns one page of results with the total count.
+        /// </summary>
+        /// <param name="request">The search criteria and paging.</param>
+        /// <returns>A <see cref="PagedResponse{T}"/> of <see cref="QuestionResponse"/>.</returns>
+        public async Task<PagedResponse<QuestionResponse>> SearchQuestionsAsync(QuestionSearchRequest request)
+        {
+            var filtered = QuestionSearch.Apply(await questionRepository.GetQuestions(), request);
+
+            var pageSize = Math.Clamp(request.PageSize, 1, QuestionSearchRequest.MaxPageSize);
+            var page = Math.Max(request.Page, 1);
+
+            var totalCount = await filtered.CountAsync();
+            var items = await filtered.Skip((page - 1) * pageSize)
+                                      .Take(pageSize)
+                                      .Select(ToResponse)
+                                      .ToListAsync();
+
+            return new PagedResponse<QuestionResponse> { Items = items, TotalCount = totalCount };
+        }
+
+        private static readonly Expression<Func<Question, QuestionResponse>> ToResponse = q => new QuestionResponse
+        {
+            Id = q.Id,
+            User = new UserResponse
+            {
+                Id = q.User.Id,
+                Firstname = q.User.Firstname,
+                Lastname = q.User.Lastname,
+                Photo = q.User.Photo,
+                Club = q.User.Club,
+                Microsite = q.User.Microsite
+            },
+            Title = q.Title,
+            Content = q.Content,
+            CreatedAt = q.CreatedAt,
+            Visibility = q.Visibility,
+            UpdatedAt = q.UpdatedAt,
+            Status = q.Status,
+            AttachmentName = q.AttachmentName,
+            Categories = q.Categories.Select(c => c.Name).ToList()
+        };
 
         /// <summary>
         /// Retrieves a question by its unique identifier including the user who submitted it.

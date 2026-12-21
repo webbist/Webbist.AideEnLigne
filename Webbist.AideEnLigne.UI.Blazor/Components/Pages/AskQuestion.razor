@@ -146,7 +146,7 @@
                 _debounceTimer?.Dispose();
                 await InvokeAsync(async () =>
                 {
-                    var results = await QuestionHttpClient.GetQuestionsFilteredAsync(QuestionVisibility.Public, _searchTerm);
+                    var results = await QuestionHttpClient.GetSuggestedQuestionsAsync(_searchTerm);
                     _suggestedQuestions = results?.ToList() ?? new();
                     StateHasChanged();
                 });

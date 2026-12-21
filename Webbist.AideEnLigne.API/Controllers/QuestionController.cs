@@ -88,6 +88,29 @@ public class QuestionController(IQuestionService questionService, ILogger<Questi
     }
     
     /// <summary>
+    /// Searches the questions with typed criteria (text, dates, statuses, categories) and paging.
+    /// </summary>
+    /// <param name="request">The search criteria, bound from the query string.</param>
+    /// <returns>
+    /// <c>200 OK</c>: Returns a page of questions with the total count.<br/>
+    /// <c>500 Internal Server Error</c>: If an unexpected error occurs.
+    /// </returns>
+    [Route("Search")]
+    [HttpGet]
+    public async Task<IActionResult> SearchQuestions([FromQuery] QuestionSearchRequest request)
+    {
+        try
+        {
+            return Ok(await questionService.SearchQuestionsAsync(request));
+        }
+        catch (Exception e)
+        {
+            logger.LogError(e, "An error occurred while searching questions.");
+            return StatusCode(500, e.Message);
+        }
+    }
+
+    /// <summary>
     /// Retrieves a question by its unique identifier.
     /// </summary>
     /// <param name="id">The ID of the question.</param>
