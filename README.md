@@ -191,7 +191,8 @@ Deux App Service (Windows, .NET 10) par plateforme : l'**interface** (publique, 
 Le script publie en Release, copie vers le site IIS (`-Destination`, par défaut
 `C:\inetpub\webbist-ael`) sans écraser `appsettings*.json`, `web.config` ni `logs`, puis vérifie
 `-HealthUrl`. Les vraies images de marque sont conservées dans `.branding\` à la racine du dépôt,
-**ignoré par Git** (ou dans `-BrandingPath`), avec la même arborescence que `wwwroot`
-(`images\logo.png`, `images\photoDefault.jpg`, `favicon.ico`, `favicon.png`); elles remplacent
-les images génériques lors du déploiement. Si ce dossier n'existe pas, les images génériques
-sont déployées.
+**ignoré par Git**, avec **un sous-dossier par client** qui reprend l'arborescence de `wwwroot`
+(`images\logo.png`, `images\photoDefault.jpg`, `favicon.ico`, `favicon.png`) ; elles remplacent les
+images génériques lors du déploiement. Passer le sous-dossier du client à `-BrandingPath`, et définir
+`BrandingPath` vers ce sous-dossier dans chaque profil de publication Visual Studio. Si le dossier
+n'existe pas, les images génériques sont déployées.
