@@ -26,7 +26,7 @@ namespace Webbist.AideEnLigne.Services.Answers
         /// <summary>
         /// Maximum allowed length for the content.
         /// </summary>
-        public const int ContentMaxLength = 2000;
+        public const int ContentMaxLength = 10000;
         #endregion
 
         #region Methods

@@ -31,7 +31,7 @@ public class QuestionRequest
     /// <summary>
     /// Maximum allowed length for the content.
     /// </summary>
-    public const int ContentMaxLength = 2000;
+    public const int ContentMaxLength = 5000;
     
     /// <summary>
     /// Maximum allowed size for the attachment in bytes.

@@ -25,7 +25,7 @@ public class AnswerRequest
     /// <summary>
     /// Maximum allowed length for the content of the answer.
     /// </summary>
-    public const int ContentMaxLength = 2000;
+    public const int ContentMaxLength = 10000;
     
     /// <summary>
     /// Maximum allowed size for the attachment in bytes.
