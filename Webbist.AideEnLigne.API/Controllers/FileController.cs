@@ -14,6 +14,7 @@
 
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.StaticFiles;
+using Webbist.AideEnLigne.API.Security;
 using Webbist.AideEnLigne.Services.Files;
 
 namespace Webbist.AideEnLigne.API.Controllers;
@@ -50,6 +51,8 @@ public class FileController(IAttachmentStore store) : ControllerBase
     {
         try
         {
+            if (Request.GetCallerId() == null) return Unauthorized();
+
             if (file == null || file.Length == 0) return BadRequest("No file uploaded.");
 
             var extension = Path.GetExtension(file.FileName ?? string.Empty).ToLowerInvariant();

@@ -50,6 +50,18 @@ Aucune contribution n'est prévue vers le dépôt d'origine. La licence GPL v2 s
   Le nouveau rôle est pris en compte à la connexion suivante. Un administrateur a aussi le rôle `user`.
 - Les mises à jour de profil ne modifient jamais le rôle.
 
+### Droits sur les questions et les réponses
+
+| Action | Qui |
+|---|---|
+| Poser une question, répondre, voter | Tout utilisateur connecté (l'auteur est toujours l'appelant) |
+| Modifier une question ou une réponse | **L'auteur seulement** |
+| Supprimer une question ou une réponse | L'auteur ou un administrateur |
+| Marquer une réponse « officielle » | Un administrateur |
+
+L'API applique ces règles : l'interface lui transmet l'identifiant de l'utilisateur connecté (`X-User-Id`, valable
+parce que l'appel porte la clé d'API) et le rôle est relu dans la base, jamais dans la requête. Un refus donne 403.
+
 ## Prérequis
 
 - [SDK .NET 10](https://dotnet.microsoft.com/download)

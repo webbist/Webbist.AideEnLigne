@@ -18,6 +18,7 @@ using Webbist.AideEnLigne.Services.AnswerVotes;
 using Webbist.AideEnLigne.Services.Files;
 using Webbist.AideEnLigne.Services.Notifications;
 using Webbist.AideEnLigne.Services.Questions;
+using Webbist.AideEnLigne.Services.Security;
 using Webbist.AideEnLigne.Services.Users;
 
 namespace Webbist.AideEnLigne.Services
@@ -37,6 +38,7 @@ namespace Webbist.AideEnLigne.Services
         {
             services.AddScoped<Notification>();
             services.AddScoped<AttachmentCleaner>();
+            services.AddScoped<AccessPolicy>();
 
             services.AddScoped<IUserService, UserService>();
             services.AddScoped<IQuestionService, QuestionService>();

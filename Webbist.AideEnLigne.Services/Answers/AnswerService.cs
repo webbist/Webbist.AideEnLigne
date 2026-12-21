@@ -167,6 +167,7 @@ namespace Webbist.AideEnLigne.Services.Answers
             {
                 Id = id,
                 UserId = answerRequest.UserId,
+                ModifiedBy = answerRequest.UserId,
                 Content = ContentSanitizer.Sanitize(answerRequest.Content),
                 UpdatedAt = DateTime.UtcNow,
                 AttachmentName = answerRequest.AttachmentName

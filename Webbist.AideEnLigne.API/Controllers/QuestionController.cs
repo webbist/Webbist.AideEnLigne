@@ -13,6 +13,8 @@
 // along with this program; if not, see <https://www.gnu.org/licenses/old-licenses/gpl-2.0.html>.
 
 using Webbist.AideEnLigne.Services.Questions;
+using Webbist.AideEnLigne.API.Security;
+using Webbist.AideEnLigne.Services.Security;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.OData.Query;
 
@@ -25,7 +27,7 @@ namespace Webbist.AideEnLigne.API.Controllers;
 /// <param name="logger">The logging service.</param>
 [ApiController]
 [Route("v1/[controller]")]
-public class QuestionController(IQuestionService questionService, ILogger<QuestionController> logger) : ControllerBase
+public class QuestionController(IQuestionService questionService, AccessPolicy access, ILogger<QuestionController> logger) : ControllerBase
 {
     /// <summary>
     /// Creates a new question in the system.
@@ -45,6 +47,11 @@ public class QuestionController(IQuestionService questionService, ILogger<Questi
     {
         try
         {
+            if (Request.GetCallerId() is not { } caller) return Unauthorized();
+
+            // The author is the caller, whatever the body says.
+            questionDto.UserId = caller;
+            questionDto.ModifiedBy = null;
             var question = await questionService.CreateQuestionAsync(questionDto);
             logger.LogTrace("Question created with title {title}", question.Title);
             return Ok(question);
@@ -148,6 +155,13 @@ public class QuestionController(IQuestionService questionService, ILogger<Questi
     {
         try
         {
+            if (Request.GetCallerId() is not { } caller) return Unauthorized();
+
+            var decision = await access.CanEditQuestionAsync(caller, id);
+            if (decision != AccessDecision.Allowed) return decision.ToFailure(this);
+
+            questionDto.UserId = caller;
+            questionDto.ModifiedBy = caller;
             var result = await questionService.UpdateQuestionAsync(id, questionDto);
             return result ? Ok() : NotFound();
         }
@@ -171,6 +185,11 @@ public class QuestionController(IQuestionService questionService, ILogger<Questi
     {
         try
         {
+            if (Request.GetCallerId() is not { } caller) return Unauthorized();
+
+            var decision = await access.CanDeleteQuestionAsync(caller, id);
+            if (decision != AccessDecision.Allowed) return decision.ToFailure(this);
+
             var result = await questionService.DeleteQuestionAsync(id);
             return Ok(result);
         }

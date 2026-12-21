@@ -13,6 +13,7 @@
 // along with this program; if not, see <https://www.gnu.org/licenses/old-licenses/gpl-2.0.html>.
 
 using Webbist.AideEnLigne.Services.AnswerVotes;
+using Webbist.AideEnLigne.API.Security;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Webbist.AideEnLigne.API.Controllers;
@@ -40,6 +41,9 @@ public class AnswerVoteController(IAnswerVoteService voteService, ILogger<Answer
     {
         try
         {
+            if (Request.GetCallerId() is not { } caller) return Unauthorized();
+
+            request.UserId = caller;
             var result = await voteService.ToggleVoteAsync(request);
             return result ? Ok() : NotFound();
         }

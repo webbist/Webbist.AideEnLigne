@@ -175,6 +175,16 @@ namespace Webbist.AideEnLigne.Model
         {
             return await db.Answers.Where(a => a.Id == id).Select(a => a.AttachmentName).FirstOrDefaultAsync();
         }
+
+        /// <summary>
+        /// Gets the author of an answer.
+        /// </summary>
+        /// <param name="id">The unique identifier of the answer.</param>
+        /// <returns>The identifier of the author, or <c>null</c> if the answer does not exist.</returns>
+        public async Task<Guid?> GetAuthorIdAsync(Guid id)
+        {
+            return await db.Answers.Where(a => a.Id == id).Select(a => (Guid?)a.UserId).FirstOrDefaultAsync();
+        }
         #endregion
     }
 }

@@ -16,6 +16,8 @@ using Webbist.AideEnLigne.Services.Answers;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.OData.Query;
 using Webbist.AideEnLigne.Data;
+using Webbist.AideEnLigne.API.Security;
+using Webbist.AideEnLigne.Services.Security;
 
 namespace Webbist.AideEnLigne.API.Controllers;
 
@@ -26,7 +28,7 @@ namespace Webbist.AideEnLigne.API.Controllers;
 /// <param name="logger">The logging service.</param>
 [ApiController]
 [Route("v1/[controller]")]
-public class AnswerController(IAnswerService answerService, ILogger<AnswerController> logger) : ControllerBase
+public class AnswerController(IAnswerService answerService, AccessPolicy access, ILogger<AnswerController> logger) : ControllerBase
 {
     /// <summary>
     /// Creates a new answer in the system.
@@ -46,6 +48,10 @@ public class AnswerController(IAnswerService answerService, ILogger<AnswerContro
     {
         try
         {
+            if (Request.GetCallerId() is not { } caller) return Unauthorized();
+
+            // The author is the caller, whatever the body says.
+            answerRequest.UserId = caller;
             var answer = await answerService.CreateAnswerAsync(answerRequest);
             logger.LogTrace("Answer created with content {content}", answer.Content);
             return Ok(answer);
@@ -103,6 +109,11 @@ public class AnswerController(IAnswerService answerService, ILogger<AnswerContro
     {
         try
         {
+            if (Request.GetCallerId() is not { } caller) return Unauthorized();
+
+            var decision = await access.CanChangeAnswerStatusAsync(caller);
+            if (decision != AccessDecision.Allowed) return decision.ToFailure(this);
+
             var result = await answerService.UpdateAnswerStatusAsync(id, newStatus);
             return result ? Ok() : NotFound();
         }
@@ -128,6 +139,12 @@ public class AnswerController(IAnswerService answerService, ILogger<AnswerContro
     {
         try
         {
+            if (Request.GetCallerId() is not { } caller) return Unauthorized();
+
+            var decision = await access.CanEditAnswerAsync(caller, id);
+            if (decision != AccessDecision.Allowed) return decision.ToFailure(this);
+
+            answerRequest.UserId = caller;
             var result = await answerService.UpdateAnswerAsync(id, answerRequest);
             return result ? Ok() : NotFound();
         }
@@ -151,6 +168,11 @@ public class AnswerController(IAnswerService answerService, ILogger<AnswerContro
     {
         try
         {
+            if (Request.GetCallerId() is not { } caller) return Unauthorized();
+
+            var decision = await access.CanDeleteAnswerAsync(caller, id);
+            if (decision != AccessDecision.Allowed) return decision.ToFailure(this);
+
             var result = await answerService.DeleteAnswerAsync(id);
             return Ok(result);
         }

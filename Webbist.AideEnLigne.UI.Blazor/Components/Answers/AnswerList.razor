@@ -62,11 +62,14 @@
                                         </button>
                                     }
 
-                                    <button class="btn btn-outline-secondary btn-sm"
-                                            title="@AnswerListLocalizer["EditAnswerButton"]"
-                                            @onclick="@(() => OpenEditDialog(answer))">
-                                        <i class="bi bi-pencil-square"></i>
-                                    </button>
+                                    @if (isAuthor)
+                                    {
+                                        <button class="btn btn-outline-secondary btn-sm"
+                                                title="@AnswerListLocalizer["EditAnswerButton"]"
+                                                @onclick="@(() => OpenEditDialog(answer))">
+                                            <i class="bi bi-pencil-square"></i>
+                                        </button>
+                                    }
 
                                     <button class="btn btn-outline-danger btn-sm"
                                             title="@AnswerListLocalizer["DeleteAnswerButton"]"

@@ -13,6 +13,7 @@
 // along with this program; if not, see <https://www.gnu.org/licenses/old-licenses/gpl-2.0.html>.
 
 using Webbist.AideEnLigne.Services.Users;
+using Webbist.AideEnLigne.API.Security;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Webbist.AideEnLigne.API.Controllers;
@@ -99,6 +100,9 @@ public class UserController(IUserService userService, ILogger<UserController> lo
     {
         try
         {
+            // Silent sign-in calls come without a caller; a caller, when present, may only touch his own profile.
+            if (Request.GetCallerId() is { } caller && caller != user.Id) return StatusCode(StatusCodes.Status403Forbidden);
+
             var result = await userService.UpdateUserProfileAsync(user);
             return result ? Ok() : NotFound();
         }
@@ -114,6 +118,8 @@ public class UserController(IUserService userService, ILogger<UserController> lo
     {
         try
         {
+            if (Request.GetCallerId() != id) return StatusCode(StatusCodes.Status403Forbidden);
+
             var preferences = await userService.GetUserNotificationPreferencesAsync(id);
             if (preferences == null)
             {
@@ -135,6 +141,8 @@ public class UserController(IUserService userService, ILogger<UserController> lo
     {
         try
         {
+            if (Request.GetCallerId() != preferences.UserId) return StatusCode(StatusCodes.Status403Forbidden);
+
             var result = await userService.UpdateUserNotificationPreferencesAsync(preferences);
             return result ? Ok() : NotFound();
         }

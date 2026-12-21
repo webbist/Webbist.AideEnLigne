@@ -38,11 +38,14 @@
                     {
                         <div class="btn-toolbar" role="toolbar">
                             <div class="btn-group ms-auto mb-1" role="group">
-                                <button class="btn btn-sm btn-outline-secondary"
-                                        title="@QuestionLocalizer["EditQuestionButton"]"
-                                        @onclick="() => OpenEditDialog(_question)">
-                                    <i class="bi bi-pencil-square"></i>
-                                </button>
+                                @if (isAuthor)
+                                {
+                                    <button class="btn btn-sm btn-outline-secondary"
+                                            title="@QuestionLocalizer["EditQuestionButton"]"
+                                            @onclick="() => OpenEditDialog(_question)">
+                                        <i class="bi bi-pencil-square"></i>
+                                    </button>
+                                }
                                 <button class="btn btn-sm btn-outline-danger"
                                         title="@QuestionLocalizer["DeleteQuestionButton"]"
                                         @onclick="() => ConfirmDelete(_question.Id)">

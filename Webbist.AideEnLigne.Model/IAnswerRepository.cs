@@ -77,5 +77,12 @@ namespace Webbist.AideEnLigne.Data.Repositories
         /// <param name="id">The unique identifier of the answer.</param>
         /// <returns>The attachment name, or <c>null</c> if the answer has none or does not exist.</returns>
         Task<string> GetAttachmentNameAsync(Guid id);
+
+        /// <summary>
+        /// Gets the author of an answer.
+        /// </summary>
+        /// <param name="id">The unique identifier of the answer.</param>
+        /// <returns>The identifier of the author, or <c>null</c> if the answer does not exist.</returns>
+        Task<Guid?> GetAuthorIdAsync(Guid id);
     }
 }
