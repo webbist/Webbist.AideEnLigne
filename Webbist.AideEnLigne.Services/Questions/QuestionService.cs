@@ -17,6 +17,7 @@ using Microsoft.EntityFrameworkCore;
 using Webbist.AideEnLigne.Data;
 using Webbist.AideEnLigne.Data.Repositories;
 using Webbist.AideEnLigne.Services.Notifications;
+using Webbist.AideEnLigne.Services.Security;
 using Webbist.AideEnLigne.Services.Users;
 
 namespace Webbist.AideEnLigne.Services.Questions
@@ -68,7 +69,7 @@ namespace Webbist.AideEnLigne.Services.Questions
                 Id = Guid.NewGuid(),
                 UserId = questionRequest.UserId,
                 Title = questionRequest.Title,
-                Content = questionRequest.Content,
+                Content = ContentSanitizer.Sanitize(questionRequest.Content),
                 CreatedAt = DateTime.UtcNow,
                 Visibility = questionRequest.Visibility.ToString(),
                 Status = questionRequest.Status,
@@ -211,7 +212,7 @@ namespace Webbist.AideEnLigne.Services.Questions
                 Id = id,
                 UserId = questionRequest.UserId,
                 Title = questionRequest.Title,
-                Content = questionRequest.Content,
+                Content = ContentSanitizer.Sanitize(questionRequest.Content),
                 UpdatedAt = DateTime.UtcNow,
                 Visibility = questionRequest.Visibility.ToString(),
                 AttachmentName = questionRequest.AttachmentName,

@@ -78,7 +78,7 @@
         {
             UserId = Question.User.Id,
             Title = Question.Title,
-            Content = Question.Content,
+            Content = Extensions.HtmlContent.Sanitize(Question.Content),
             Visibility = Enum.Parse<QuestionVisibility>(Question.Visibility, true),
             Status = Question.Status,
             AttachmentName = Question.AttachmentName,

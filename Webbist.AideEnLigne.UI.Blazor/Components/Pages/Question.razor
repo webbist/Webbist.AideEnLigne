@@ -75,7 +75,7 @@
                 }
             </div>
             <div class="question-content">
-                @((MarkupString)_question.Content)
+                @_question.Content.ToSafeMarkup()
                 @if (!string.IsNullOrEmpty(_question.AttachmentName))
                 {
                     var fileUrl = $"{Configuration["Api:BaseUrl"]}/{FileApiRouting.DownloadFileRoute}/{_question.AttachmentName}";

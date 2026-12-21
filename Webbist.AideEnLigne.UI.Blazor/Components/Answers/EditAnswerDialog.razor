@@ -57,7 +57,7 @@
         {
             QuestionId = Answer.Question.Id,
             UserId = Answer.User.Id,
-            Content = Answer.Content,
+            Content = Extensions.HtmlContent.Sanitize(Answer.Content),
             AttachmentName = Answer.AttachmentName
         };
     }

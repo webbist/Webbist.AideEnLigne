@@ -80,7 +80,7 @@
                     </Authorized>
                 </AuthorizeView>
                 <div class="answer-body">
-                    @((MarkupString)answer.Content)
+                    @answer.Content.ToSafeMarkup()
                     @if (!string.IsNullOrEmpty(answer.AttachmentName))
                     {
                         var fileUrl = $"{Configuration["Api:BaseUrl"]}/{FileApiRouting.DownloadFileRoute}/{answer.AttachmentName}";

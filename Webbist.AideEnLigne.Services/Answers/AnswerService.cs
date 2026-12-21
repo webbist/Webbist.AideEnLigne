@@ -16,6 +16,7 @@ using Webbist.AideEnLigne.Data;
 using Webbist.AideEnLigne.Data.Repositories;
 using Webbist.AideEnLigne.Services.Notifications;
 using Webbist.AideEnLigne.Services.Questions;
+using Webbist.AideEnLigne.Services.Security;
 using Webbist.AideEnLigne.Services.Users;
 
 namespace Webbist.AideEnLigne.Services.Answers
@@ -48,7 +49,7 @@ namespace Webbist.AideEnLigne.Services.Answers
                 Id = Guid.NewGuid(),
                 QuestionId = answerRequest.QuestionId,
                 UserId = answerRequest.UserId,
-                Content = answerRequest.Content,
+                Content = ContentSanitizer.Sanitize(answerRequest.Content),
                 Status = AnswerStatus.Pending.ToString(),
                 CreatedAt = DateTime.UtcNow,
                 AttachmentName = answerRequest.AttachmentName
@@ -161,7 +162,7 @@ namespace Webbist.AideEnLigne.Services.Answers
             {
                 Id = id,
                 UserId = answerRequest.UserId,
-                Content = answerRequest.Content,
+                Content = ContentSanitizer.Sanitize(answerRequest.Content),
                 UpdatedAt = DateTime.UtcNow,
                 AttachmentName = answerRequest.AttachmentName
             };
