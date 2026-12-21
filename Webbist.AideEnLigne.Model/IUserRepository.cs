@@ -24,18 +24,6 @@ namespace Webbist.AideEnLigne.Data.Repositories
     public interface IUserRepository
     {
         /// <summary>
-        /// Retrieves a user by their email address.
-        /// </summary>
-        /// <param name="email">The email of the user.</param>
-        /// <returns>
-        /// A <see cref="User"/> entity if found; otherwise, <c>null</c>.
-        /// </returns>
-        /// <exception cref="InvalidOperationException">
-        /// Thrown if multiple users are found with the same email address.
-        /// </exception>
-        Task<User> GetUserByEmailAsync(string email);
-    
-        /// <summary>
         /// Creates a new user in the database.
         /// </summary>
         /// <param name="user">The user to create.</param>

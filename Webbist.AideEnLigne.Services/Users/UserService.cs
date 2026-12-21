@@ -22,31 +22,6 @@ namespace Webbist.AideEnLigne.Services.Users
     {
         #region Methods
         /// <summary>
-        /// Retrieves a user's profile information using their email address.
-        /// </summary>
-        /// <param name="email">The email of the user to retrieve.</param>
-        /// <returns>
-        /// A <see cref="UserResponse"/> containing user details if found; otherwise, <c>null</c>.
-        /// </returns>
-        public async Task<UserResponse> GetUserByEmailAsync(string email)
-        {
-            var user = await userRepository.GetUserByEmailAsync(email);
-            if (user != null)
-                return new UserResponse
-                {
-                    Id = user.Id,
-                    Firstname = user.Firstname,
-                    Lastname = user.Lastname,
-                    Email = user.Email,
-                    Photo = user.Photo,
-                    Club = user.Club,
-                    Microsite = user.Microsite,
-                    Role = user.Role
-                };
-            return null;
-        }
-
-        /// <summary>
         /// Creates a new user in the system. The request carries no role: a new user is always <c>user</c>.
         /// </summary>
         /// <param name="user">The user details to create.</param>
@@ -74,7 +49,6 @@ namespace Webbist.AideEnLigne.Services.Users
                 Id = createdUser.Id,
                 Firstname = createdUser.Firstname,
                 Lastname = createdUser.Lastname,
-                Email = createdUser.Email,
                 Photo = createdUser.Photo,
                 Club = createdUser.Club,
                 Microsite = createdUser.Microsite,
@@ -122,7 +96,6 @@ namespace Webbist.AideEnLigne.Services.Users
                     Id = user.Id,
                     Firstname = user.Firstname,
                     Lastname = user.Lastname,
-                    Email = user.Email,
                     Photo = user.Photo,
                     Club = user.Club,
                     Microsite = user.Microsite,

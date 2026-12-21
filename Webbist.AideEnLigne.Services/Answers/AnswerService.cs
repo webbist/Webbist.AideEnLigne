@@ -109,7 +109,6 @@ namespace Webbist.AideEnLigne.Services.Answers
                     Id = a.User.Id,
                     Firstname = a.User.Firstname,
                     Lastname = a.User.Lastname,
-                    Email = a.User.Email,
                     Photo = a.User.Photo,
                     Club = a.User.Club,
                     Microsite = a.User.Microsite

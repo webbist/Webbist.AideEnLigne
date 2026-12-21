@@ -54,6 +54,17 @@ public class UserServiceTests
         Assert.IsNull(repository.Updated.Role);
     }
 
+    [TestMethod]
+    public async Task CreateUserAsync_NeverExposesTheEmailInTheResponse()
+    {
+        var response = await new UserService(new CapturingRepository()).CreateUserAsync(Request());
+
+        var json = System.Text.Json.JsonSerializer.Serialize(response);
+
+        Assert.DoesNotContain("patrick@example.com", json);
+        Assert.DoesNotContain("email", json, StringComparison.OrdinalIgnoreCase);
+    }
+
     private static UserRequest Request(Guid? id = null) => new()
     {
         Id = id ?? Guid.NewGuid(),
@@ -82,7 +93,6 @@ public class UserServiceTests
             return Task.FromResult(true);
         }
 
-        public Task<User> GetUserByEmailAsync(string email) => throw new NotSupportedException();
         public Task<User> GetUserByIdAsync(Guid id) => throw new NotSupportedException();
         public Task<IEnumerable<string>> GetEmailsToNotifyOnNewQuestion(Guid authorId, string club) => throw new NotSupportedException();
         public Task<IEnumerable<string>> GetEmailsToNotifyOnUpdateQuestion(Guid questionId, Guid authorId) => throw new NotSupportedException();

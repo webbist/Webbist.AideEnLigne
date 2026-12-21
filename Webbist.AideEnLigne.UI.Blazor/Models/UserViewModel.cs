@@ -30,11 +30,6 @@ public class UserViewModel
     public string Fullname { get; set; }
     
     /// <summary>
-    /// Gets or sets the user's email address.
-    /// </summary>
-    public string Email { get; set; }
-    
-    /// <summary>
     /// Gets or sets the URL of the user's profile photo, if available.
     /// </summary>
     public string Photo { get; set; }

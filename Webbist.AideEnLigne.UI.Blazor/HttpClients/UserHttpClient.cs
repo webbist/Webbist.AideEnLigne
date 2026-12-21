@@ -46,7 +46,6 @@ public class UserHttpClient(HttpClient http)
             {
                 Id = result.Id,
                 Fullname = result.Firstname + " " + result.Lastname,
-                Email = result.Email,
                 Photo = result.Photo,
                 Club = result.Club,
                 Microsite = result.Microsite,
@@ -107,7 +106,6 @@ public class UserHttpClient(HttpClient http)
                 {
                     Id = result.Id,
                     Fullname = result.Firstname + " " + result.Lastname,
-                    Email = result.Email,
                     Photo = result.Photo,
                     Club = result.Club,
                     Microsite = result.Microsite,

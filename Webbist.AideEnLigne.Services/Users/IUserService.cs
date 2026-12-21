@@ -25,15 +25,6 @@ namespace Webbist.AideEnLigne.Services.Users
     {
         #region Methods
         /// <summary>
-        /// Retrieves a user's profile information using their email address.
-        /// </summary>
-        /// <param name="email">The email of the user to retrieve.</param>
-        /// <returns>
-        /// A <see cref="UserResponse"/> containing user details if found; otherwise, <c>null</c>.
-        /// </returns>
-        Task<UserResponse> GetUserByEmailAsync(string email);
-    
-        /// <summary>
         /// Creates a new user in the system.
         /// </summary>
         /// <param name="user">The user details to create.</param>

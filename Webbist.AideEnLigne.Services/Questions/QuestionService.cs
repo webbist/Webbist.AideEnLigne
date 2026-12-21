@@ -107,7 +107,6 @@ namespace Webbist.AideEnLigne.Services.Questions
                     Id = q.User.Id,
                     Firstname = q.User.Firstname,
                     Lastname = q.User.Lastname,
-                    Email = q.User.Email,
                     Photo = q.User.Photo,
                     Club = q.User.Club,
                     Microsite = q.User.Microsite
@@ -141,7 +140,6 @@ namespace Webbist.AideEnLigne.Services.Questions
                         Id = question.User.Id,
                         Firstname = question.User.Firstname,
                         Lastname = question.User.Lastname,
-                        Email = question.User.Email,
                         Photo = question.User.Photo,
                         Club = question.User.Club,
                         Microsite = question.User.Microsite
