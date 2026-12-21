@@ -22,6 +22,7 @@ using SendGrid.Helpers.Mail;
 using System.Net;
 using Webbist.AideEnLigne.Data;
 using Webbist.AideEnLigne.Data.Repositories;
+using Webbist.AideEnLigne.Services.Security;
 
 namespace Webbist.AideEnLigne.Services.Notifications
 {
@@ -38,6 +39,18 @@ namespace Webbist.AideEnLigne.Services.Notifications
         private string EmailFrom => configuration["Platform:EmailFrom"];
 
         private string QuestionUrl => $"{configuration["Platform:BaseUrl"]?.TrimEnd('/')}/question";
+
+        /// <summary>
+        /// Encodes a user-supplied value (title, first name…) so it is shown as text in an HTML message.
+        /// </summary>
+        public static string Html(string value) => WebUtility.HtmlEncode(value ?? string.Empty);
+
+        /// <summary>
+        /// Plain-text, HTML-encoded and truncated extract of a rich-text content.
+        /// </summary>
+        public static string Excerpt(string content) => Html(ContentSanitizer.ToExcerpt(content, ExcerptMaxLength));
+
+        private const int ExcerptMaxLength = 500;
 
         /// <summary>
         /// Adds the platform logo at the top of the message when <c>Platform:EmailLogoUrl</c> is configured.
@@ -154,7 +167,7 @@ namespace Webbist.AideEnLigne.Services.Notifications
                     Body = @$"
                        <p>Bonjour,</p>
                        <p>Une nouvelle question a été publiée dans votre club sur {websiteName} :</p>
-                       <p><strong>{createdQuestion.Title}</strong></p>
+                       <p><strong>{Html(createdQuestion.Title)}</strong></p>
                        <p>Vous pouvez consulter et répondre à cette question en cliquant sur le lien suivant :</p>
                        <p><a href=""{url}/{createdQuestion.Id}"">👉 Voir ma question sur {websiteName}</a></p>
                        <p>Merci de contribuer à notre communauté !</p>
@@ -166,10 +179,10 @@ namespace Webbist.AideEnLigne.Services.Notifications
                 To = author.Email,
                 Subject = $"Votre question a été enregistrée sur {websiteName}",
                 Body = @$"
-                   <p>Bonjour {author.Firstname},</p>
+                   <p>Bonjour {Html(author.Firstname)},</p>
                    <p>Merci d'avoir posé votre question sur {websiteName} ! 🎉</p>
                    <p>Voici le titre de votre question :</p>
-                   <p><strong>{createdQuestion.Title}</strong></p>
+                   <p><strong>{Html(createdQuestion.Title)}</strong></p>
                    <p>Notre communauté pourra bientôt y répondre. Vous pouvez suivre l'évolution ici :</p>
                    <p><a href=""{url}/{createdQuestion.Id}"">👉 Voir ma question sur {websiteName}</a></p>
                    <p>Merci de faire confiance à {websiteName}.</p>
@@ -205,7 +218,7 @@ namespace Webbist.AideEnLigne.Services.Notifications
                     Body = @$"
                        <p>Bonjour,</p>
                        <p>Une question que vous suivez a été mise à jour sur {websiteName} :</p>
-                       <p><strong>{updatedQuestion.Title}</strong></p>
+                       <p><strong>{Html(updatedQuestion.Title)}</strong></p>
                        <p>Vous pouvez consulter la nouvelle version de la question ici :</p>
                        <p><a href=""{url}/{updatedQuestion.Id}"">👉 Voir la question mise à jour</a></p>
                        <p>Merci pour votre implication dans la communauté {websiteName} !</p>
@@ -220,9 +233,9 @@ namespace Webbist.AideEnLigne.Services.Notifications
                     To = author.Email,
                     Subject = "Votre question a été modifiée par un administrateur",
                     Body = @$"
-                       <p>Bonjour {author.Firstname},</p>
+                       <p>Bonjour {Html(author.Firstname)},</p>
                        <p>Votre question sur {websiteName} a été modifiée par un administrateur :</p>
-                       <p><strong>{updatedQuestion.Title}</strong></p>
+                       <p><strong>{Html(updatedQuestion.Title)}</strong></p>
                        <p>Vous pouvez voir les modifications apportées ici :</p>
                        <p><a href=""{url}/{updatedQuestion.Id}"">👉 Voir ma question mise à jour</a></p>
                        <p>Merci de votre confiance dans {websiteName}.</p>
@@ -262,7 +275,7 @@ namespace Webbist.AideEnLigne.Services.Notifications
                     Body = @$"
                        <p>Bonjour,</p>
                        <p>Une réponse officielle que vous suivez a été mise à jour sur {websiteName} :</p>
-                       <p><em>« {updatedAnswer.Content} »</em></p>
+                       <p><em>« {Excerpt(updatedAnswer.Content)} »</em></p>
                        <p>Vous pouvez consulter la réponse actualisée ici :</p>
                        <p><a href=""{url}/{updatedAnswer.QuestionId}"">👉 Voir la réponse mise à jour</a></p>
                        <p>Merci de votre participation dans la communauté {websiteName} !</p>
@@ -277,9 +290,9 @@ namespace Webbist.AideEnLigne.Services.Notifications
                     To = author.Email,
                     Subject = $"Votre réponse a été mise à jour dans {websiteName} par un administrateur",
                     Body = @$"
-                       <p>Bonjour {author.Firstname},</p>
+                       <p>Bonjour {Html(author.Firstname)},</p>
                        <p>Votre réponse sur {websiteName} a été modifiée par un administrateur :</p>
-                       <p><em>« {updatedAnswer.Content} »</em></p>
+                       <p><em>« {Excerpt(updatedAnswer.Content)} »</em></p>
                        <p>Vous pouvez consulter votre réponse mise à jour ici :</p>
                        <p><a href=""{url}/{updatedAnswer.QuestionId}"">👉 Voir ma réponse mise à jour</a></p>
                        <p>Merci pour votre implication dans {websiteName}.</p>
@@ -316,7 +329,7 @@ namespace Webbist.AideEnLigne.Services.Notifications
                     Body = @$"
                         <p>Bonjour,</p>
                         <p>Une nouvelle réponse a été publiée dans une question à laquelle vous avez participé :</p>
-                        <p><em>« {answer.Content} »</em></p>
+                        <p><em>« {Excerpt(answer.Content)} »</em></p>
                         <p>Vous pouvez lire la réponse et continuer la discussion ici :</p>
                         <p><a href=""{url}/{answer.QuestionId}"">👉 Voir la réponse</a></p>
                         <p>Merci de faire partie de la communauté {websiteName} !</p>
@@ -331,9 +344,9 @@ namespace Webbist.AideEnLigne.Services.Notifications
                     To = author.Email,
                     Subject = $"Votre question a reçu une nouvelle réponse sur {websiteName}",
                     Body = @$"
-                        <p>Bonjour {author.Firstname},</p>
+                        <p>Bonjour {Html(author.Firstname)},</p>
                         <p>Votre question a reçu une nouvelle réponse :</p>
-                        <p><em>« {answer.Content} »</em></p>
+                        <p><em>« {Excerpt(answer.Content)} »</em></p>
                         <p>Vous pouvez consulter la réponse et y répondre si nécessaire :</p>
                         <p><a href=""{url}/{answer.QuestionId}"">👉 Voir la réponse à ma question</a></p>
                         <p>Merci pour votre participation sur {websiteName}.</p>
@@ -370,7 +383,7 @@ namespace Webbist.AideEnLigne.Services.Notifications
                     Body = @$"
                         <p>Bonjour,</p>
                         <p>Une réponse officielle a été publiée dans une question à laquelle vous vous intéressez :</p>
-                        <p><em>« {answer.Content} »</em></p>
+                        <p><em>« {Excerpt(answer.Content)} »</em></p>
                         <p>Découvrez la réponse officielle ici :</p>
                         <p><a href=""{url}/{answer.QuestionId}"">👉 Voir la réponse officielle</a></p>
                         <p>Merci pour votre contribution à la communauté {websiteName} !</p>
@@ -385,9 +398,9 @@ namespace Webbist.AideEnLigne.Services.Notifications
                     To = author.Email,
                     Subject = $"Réponse officielle à votre question dans {websiteName}",
                     Body = @$"
-                        <p>Bonjour {author.Firstname},</p>
+                        <p>Bonjour {Html(author.Firstname)},</p>
                         <p>Une réponse officielle a été publiée pour votre question :</p>
-                        <p><em>« {answer.Content} »</em></p>
+                        <p><em>« {Excerpt(answer.Content)} »</em></p>
                         <p>Vous pouvez consulter la réponse ici :</p>
                         <p><a href=""{url}/{answer.QuestionId}"">👉 Voir la réponse officielle</a></p>
                         <p>Merci d’avoir fait confiance à {websiteName}.</p>

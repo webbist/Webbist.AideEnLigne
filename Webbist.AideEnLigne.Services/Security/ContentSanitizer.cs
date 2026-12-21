@@ -14,6 +14,8 @@
 
 using AngleSharp.Html.Dom;
 using Ganss.Xss;
+using System.Net;
+using System.Text.RegularExpressions;
 
 namespace Webbist.AideEnLigne.Services.Security
 {
@@ -24,7 +26,7 @@ namespace Webbist.AideEnLigne.Services.Security
     /// The same allow-list is applied by the UI when it displays content (<c>HtmlContent</c> in the UI project),
     /// which also covers content stored before this sanitization existed. Keep both lists identical.
     /// </remarks>
-    public static class ContentSanitizer
+    public static partial class ContentSanitizer
     {
         private static readonly string[] Tags =
         [
@@ -70,5 +72,35 @@ namespace Webbist.AideEnLigne.Services.Security
 
             return sanitizer.Sanitize(html);
         }
+
+        /// <summary>
+        /// Extracts the readable text of a rich-text content, shortened to <paramref name="maxLength"/> characters.
+        /// </summary>
+        /// <param name="html">The stored content.</param>
+        /// <param name="maxLength">Maximum length of the text, an ellipsis is appended when it is cut.</param>
+        /// <returns>Plain, decoded text (not HTML): encode it before inserting it in a message.</returns>
+        public static string ToExcerpt(string html, int maxLength)
+        {
+            if (string.IsNullOrWhiteSpace(html))
+                return string.Empty;
+
+            var spaced = BlockBoundary().Replace(html, " ");
+
+            var sanitizer = new HtmlSanitizer();
+            sanitizer.AllowedTags.Clear();
+            sanitizer.AllowedAttributes.Clear();
+            sanitizer.KeepChildNodes = true;
+
+            var text = WebUtility.HtmlDecode(sanitizer.Sanitize(spaced));
+            text = Whitespace().Replace(text, " ").Trim();
+
+            return text.Length <= maxLength ? text : text[..maxLength].TrimEnd() + "…";
+        }
+
+        [GeneratedRegex(@"<\s*(br|/p|/div|/li|/blockquote)\b[^>]*>", RegexOptions.IgnoreCase)]
+        private static partial Regex BlockBoundary();
+
+        [GeneratedRegex(@"\s+")]
+        private static partial Regex Whitespace();
     }
 }
