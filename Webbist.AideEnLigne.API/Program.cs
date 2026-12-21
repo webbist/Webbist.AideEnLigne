@@ -14,6 +14,7 @@
 
 using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.OData;
+using Webbist.AideEnLigne.API.Security;
 using Webbist.AideEnLigne.Data;
 using Webbist.AideEnLigne.Model;
 using Webbist.AideEnLigne.Services;
@@ -45,15 +46,12 @@ builder.Services.AddControllers()
                 .SetMaxTop(100);
         });
 builder.Services.AddRouting(r => r.LowercaseUrls = true);
-builder.Services.AddCors(options => options.AddPolicy("CorsPolicy",
-    app =>
-    {
-        app.AllowAnyOrigin()
-            .AllowAnyHeader()
-            .AllowAnyMethod();
-        //.AllowCredentials();
-    })
-);
+
+// Le site web est le seul client de l'API et l'appelle de serveur à serveur : aucun navigateur, donc aucun CORS.
+builder.Services.AddOptions<ApiKeyOptions>()
+    .BindConfiguration(ApiKeyOptions.SectionName)
+    .ValidateDataAnnotations()
+    .ValidateOnStart();
 
 builder.Services.AddAuthorization();
 
@@ -66,7 +64,8 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
-app.UseCors("CorsPolicy");
+// Swagger (développement seulement) reste avant la clé d'API ; tout le reste l'exige.
+app.UseMiddleware<ApiKeyMiddleware>();
 app.UseAuthorization();
 app.MapControllers();
 app.UseHttpsRedirection();

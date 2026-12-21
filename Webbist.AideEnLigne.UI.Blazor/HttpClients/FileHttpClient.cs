@@ -46,4 +46,13 @@ public class FileHttpClient(HttpClient http)
             };
         }
     }
+
+    /// <summary>
+    /// Fetches a file from the API.
+    /// </summary>
+    /// <param name="filename">The stored name of the file.</param>
+    /// <param name="cancellationToken">Cancellation token.</param>
+    /// <returns>The response of the API; the caller disposes it.</returns>
+    public Task<HttpResponseMessage> DownloadFileAsync(string filename, CancellationToken cancellationToken = default) =>
+        http.GetAsync(FileApiRouting.DownloadFileRoute + "/" + Uri.EscapeDataString(filename), cancellationToken);
 }

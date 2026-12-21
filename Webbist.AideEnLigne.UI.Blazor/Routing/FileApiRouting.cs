@@ -38,4 +38,9 @@ public class FileApiRouting
     /// Endpoint for downloading a file.
     /// </summary>
     public const string DownloadFileRoute = $"{Base}/download";
+
+    /// <summary>
+    /// Address, on this site, from which a signed-in user reads an attachment (the site fetches it from the API).
+    /// </summary>
+    public static string AttachmentUrl(string filename) => $"/files/{Uri.EscapeDataString(filename)}";
 }

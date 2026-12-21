@@ -17,6 +17,7 @@
   <ItemGroup>
 	<ProjectReference Include="..\Webbist.AideEnLigne.UI.Blazor\Webbist.AideEnLigne.UI.Blazor.csproj" />
 	<ProjectReference Include="..\Webbist.AideEnLigne.Services\Webbist.AideEnLigne.Services.csproj" />
+	<ProjectReference Include="..\Webbist.AideEnLigne.API\Webbist.AideEnLigne.API.csproj" />
   </ItemGroup>
 
   <ItemGroup>

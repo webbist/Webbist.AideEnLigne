@@ -89,6 +89,7 @@ remplace par `__` (par exemple `IdentityProvider__ClientSecret`).
 | `IdentityProvider:Authority`, `ClientId`, `ClientSecret` | Fournisseur d'identité et client OIDC |
 | `ProductApi:EligibilityApiUrl`, `EligibilityApiKey` | API d'éligibilité du produit hôte et sa clé (`X-Api-Key`) |
 | `Api:BaseUrl` | URL de l'API REST d'AEL |
+| `Api:Key` | Clé partagée avec l'API (32 caractères minimum, identique des deux côtés) |
 
 Hors développement, toutes les URL doivent être en HTTPS ; l'application refuse de démarrer sinon. En développement,
 HTTP est toléré. Les cookies d'AEL sont de type `__Host-` (Secure) : servez l'interface en **HTTPS**
@@ -101,11 +102,15 @@ HTTP est toléré. Les cookies d'AEL sont de type `__Host-` (Secure) : servez l'
 | `ConnectionStrings:DefaultConnection` | Chaîne de connexion SQL Server |
 | `EmailSettings:*` | SMTP (`Host`, `Port`, `Username`, `Password`) ou SendGrid (`ApiKey`) |
 | `Platform:Name`, `BaseUrl`, `EmailFrom`, `EmailLogoUrl` | Identité de la plateforme dans les courriels de notification |
+| `Api:Key` | Clé partagée avec l'interface (32 caractères minimum). Sans elle, l'API refuse de démarrer |
 
 L'API écoute sur `http://*:5284`.
 
-> **L'API n'a pas d'authentification.** Ne l'exposez pas publiquement : elle ne doit être joignable que par
-> l'interface (réseau privé, restriction d'accès à l'App Service).
+> **L'API n'est pas faite pour les navigateurs.** Chaque requête doit porter la clé `Api:Key` dans l'en-tête `X-Api-Key`
+> (sinon : 401) ; seule l'interface l'appelle, de serveur à serveur, et il n'y a donc pas de CORS. Les pièces jointes
+> sont servies aux utilisateurs connectés par l'interface (`/files/{nom}`), qui les relaie depuis l'API. Générez la clé
+> avec, par exemple, `[Convert]::ToBase64String((1..48 | % { Get-Random -Max 256 }))` et rangez-la dans les secrets.
+> Restreindre l'accès réseau à l'API reste une bonne défense en profondeur.
 
 ## Lancer en local
 
@@ -149,7 +154,7 @@ Deux App Service (Windows, .NET 10) par plateforme : l'**interface** (publique, 
 1. **Base** : exécuter les scripts `SqlServer/01-create-database.tel.sql`, `02-schema.sql` puis `03-create-user.tel.sql`
    (voir la section Base de données) après avoir renseigné le mot de passe de `wmael_tel_app` (à ranger dans Key Vault,
    secret `sql-wmael-tel`).
-2. **API privée** : l'API n'a pas d'authentification. Mettre l'interface en intégration de réseau virtuel (sous-réseau avec
+2. **API privée** : l'API exige la clé `Api__Key` ; en plus, mettre l'interface en intégration de réseau virtuel (sous-réseau avec
    point de terminaison de service `Microsoft.Web`), puis, sur l'App Service de l'API, n'autoriser que ce sous-réseau
    (restrictions d'accès, règle par défaut « Deny »). `Api:BaseUrl` de l'interface = URL `https://….azurewebsites.net` de l'API.
 3. **Paramètres d'application** (secrets en références Key Vault `@Microsoft.KeyVault(SecretUri=…)`, identité managée avec
@@ -164,6 +169,7 @@ Deux App Service (Windows, .NET 10) par plateforme : l'**interface** (publique, 
    | Interface | `ProductApi__EligibilityApiUrl` | `https://api.tennisenligne.ca/AideEnLigne/ClubEligibilityService.svc` |
    | Interface | `ProductApi__EligibilityApiKey` | **Key Vault** (`ApiKey:AideEnLigne` de TEL) |
    | Interface | `Api__BaseUrl` | URL privée de l'API |
+   | Interface, API | `Api__Key` | **Key Vault** (même valeur des deux côtés, 32 caractères minimum) |
    | Interface | `AllowedHosts` | `ael.tennisenligne.ca` |
    | API | `ConnectionStrings__DefaultConnection` | **Key Vault** (compte `wmael_tel_app`) |
    | API | `EmailSettings__*`, `Platform__*` | SMTP ou SendGrid (`ApiKey` en Key Vault), identité du produit |

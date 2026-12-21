@@ -18,6 +18,8 @@ using Webbist.AideEnLigne.UI.Blazor.Configuration;
 using Webbist.AideEnLigne.UI.Blazor.HttpClients;
 using Webbist.AideEnLigne.UI.Blazor.Hosting;
 using Radzen;
+using Microsoft.AspNetCore.Components.Authorization;
+using Microsoft.Extensions.Options;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -31,9 +33,25 @@ builder.Services.AddRazorComponents()
 builder.Services.AddRadzenComponents();
 builder.Services.AddLocalization();
 
+builder.Services.AddOptions<ApiOptions>()
+    .BindConfiguration(ApiOptions.SectionName)
+    .ValidateDataAnnotations()
+    .ValidateOnStart();
+builder.Services.AddHttpContextAccessor();
+
+// Un seul gestionnaire de connexions pour tous les circuits ; le HttpClient (et son ApiAuthHandler) reste propre à chaque circuit.
+var apiConnections = new SocketsHttpHandler { PooledConnectionLifetime = TimeSpan.FromMinutes(5) };
 builder.Services.AddScoped(sp =>
 {
-    var client = new HttpClient { BaseAddress = new Uri(builder.Configuration["Api:BaseUrl"]) };
+    var options = sp.GetRequiredService<IOptions<ApiOptions>>().Value;
+    var handler = new ApiAuthHandler(
+        sp.GetRequiredService<IOptions<ApiOptions>>(),
+        sp.GetRequiredService<AuthenticationStateProvider>(),
+        sp.GetRequiredService<IHttpContextAccessor>())
+    {
+        InnerHandler = apiConnections
+    };
+    var client = new HttpClient(handler, disposeHandler: false) { BaseAddress = new Uri(options.BaseUrl) };
     // Cloudflare (Browser Integrity Check) peut répondre 403 aux clients sans User-Agent.
     client.DefaultRequestHeaders.UserAgent.ParseAdd("Webbist-AideEnLigne/1.0");
     return client;
@@ -80,5 +98,7 @@ app.UseAntiforgery();
 
 app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode();
+
+app.MapAttachmentDownload();
 
 app.Run();

@@ -82,7 +82,7 @@
                     @answer.Content.ToSafeMarkup()
                     @if (!string.IsNullOrEmpty(answer.AttachmentName))
                     {
-                        var fileUrl = $"{Configuration["Api:BaseUrl"]}/{FileApiRouting.DownloadFileRoute}/{answer.AttachmentName}";
+                        var fileUrl = FileApiRouting.AttachmentUrl(answer.AttachmentName);
 
                         <div class="mt-3">
                             @if (answer.AttachmentName.EndsWith(".jpg") || answer.AttachmentName.EndsWith(".jpeg") || answer.AttachmentName.EndsWith(".png"))
