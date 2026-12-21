@@ -1,0 +1,19 @@
+@page "/not-found"
+@using Webbist.AideEnLigne.UI.Blazor.Configuration
+@using Microsoft.Extensions.Options
+
+@inject IStringLocalizer<LoginResources> LoginLocalizer
+@inject IOptions<PlatformOptions> Platform
+
+<PageTitle>@LoginLocalizer["NotFoundTitle"]</PageTitle>
+
+<RadzenCard class="rz-my-12 rz-mx-auto" Style="max-width: 450px; padding: 0; overflow: hidden;">
+    <h1 class="title">@Platform.Value.Name</h1>
+    <div class="text-center denied-body">
+        <h5 class="pb-3">@LoginLocalizer["NotFoundTitle"]</h5>
+        <p class="py-2">@LoginLocalizer["NotFoundMessage"]</p>
+        <p class="py-2 mb-0">
+            <a class="btn btn-primary" href="/">@LoginLocalizer["BackToHomeLink"]</a>
+        </p>
+    </div>
+</RadzenCard>

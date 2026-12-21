@@ -36,4 +36,19 @@
     <data name="AccessDeniedLink" xml:space="preserve">
         <value>Retourner au site de {0}</value>
     </data>
+    <data name="ErrorTitle" xml:space="preserve">
+        <value>Une erreur est survenue</value>
+    </data>
+    <data name="ErrorMessage" xml:space="preserve">
+        <value>Nous n'avons pas pu traiter votre demande. Veuillez réessayer dans quelques instants.</value>
+    </data>
+    <data name="NotFoundTitle" xml:space="preserve">
+        <value>Page introuvable</value>
+    </data>
+    <data name="NotFoundMessage" xml:space="preserve">
+        <value>La page que vous cherchez n'existe pas ou a été déplacée.</value>
+    </data>
+    <data name="BackToHomeLink" xml:space="preserve">
+        <value>Retourner à l'accueil</value>
+    </data>
 </root>

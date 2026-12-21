@@ -29,4 +29,19 @@
     <data name="AccessDeniedLink" xml:space="preserve">
         <value>Volver al sitio de {0}</value>
     </data>
+    <data name="ErrorTitle" xml:space="preserve">
+        <value>Se produjo un error</value>
+    </data>
+    <data name="ErrorMessage" xml:space="preserve">
+        <value>No pudimos procesar su solicitud. Inténtelo de nuevo en unos instantes.</value>
+    </data>
+    <data name="NotFoundTitle" xml:space="preserve">
+        <value>Página no encontrada</value>
+    </data>
+    <data name="NotFoundMessage" xml:space="preserve">
+        <value>La página que busca no existe o ha sido movida.</value>
+    </data>
+    <data name="BackToHomeLink" xml:space="preserve">
+        <value>Volver al inicio</value>
+    </data>
 </root>
