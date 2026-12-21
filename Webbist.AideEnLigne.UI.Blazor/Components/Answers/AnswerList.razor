@@ -112,7 +112,7 @@
                         <span class="author-span">@AnswerListLocalizer["ByLabel"]:</span>
                         <a href="user/@answer.User.Id">
                             <span class="author-image-span">
-                                    <img src="@(answer.User.Photo ?? "images/photoDefault.jpg")" alt="avatar" class="author-img rounded-circle">
+                                    <img src="@answer.User.PhotoOrDefault" alt="avatar" class="author-img rounded-circle" onerror="this.onerror=null;this.src='/images/photoDefault.jpg'">
                             </span>
                             <span class="author-text-span">@answer.User.Firstname @answer.User.Lastname</span>
                         </a>

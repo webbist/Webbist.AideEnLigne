@@ -45,7 +45,7 @@
                     <div class="question-footer d-flex align-items-center px-0 border-bottom-0 pb-0">
                         <div class="info-footer d-flex align-items-center justify-content-between">
                             <NavLink href="@($"user/{question.User.Id}")" class="d-block d-flex">
-                                <img src="@(question.User.Photo ?? "images/photoDefault.jpg")" alt="avatar" class="user-img rounded-circle">
+                                <img src="@question.User.PhotoOrDefault" alt="avatar" class="user-img rounded-circle" onerror="this.onerror=null;this.src='/images/photoDefault.jpg'">
                                 <h5 class="mb-0 align-content-center">@(question.User.Firstname + " " + question.User.Lastname)</h5>
                             </NavLink>
                             <small class="d-block text-end">

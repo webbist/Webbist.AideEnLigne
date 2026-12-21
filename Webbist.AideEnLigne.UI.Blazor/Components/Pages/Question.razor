@@ -98,7 +98,7 @@
                 <span class="author-span">@QuestionLocalizer["AskedByLabel"]:</span>
                 <a href="user/@_question.User.Id">
                     <span class="author-image-span">
-                        <img src="@(_question.User.Photo ?? "images/photoDefault.jpg")" alt="avatar" class="author-img rounded-circle">
+                        <img src="@_question.User.PhotoOrDefault" alt="avatar" class="author-img rounded-circle" onerror="this.onerror=null;this.src='/images/photoDefault.jpg'">
                     </span>
                     <span class="author-text-span">@_question.User.Firstname @_question.User.Lastname</span>
                 </a>

@@ -82,7 +82,7 @@
                 <a class="nav-link dropdown-toggle ps-2 user" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                     <div class="media media-card mb-0 rounded-0 align-items-center bg-transparent">
                         <div class="media-img flex-shrink-0 rounded-circle me-2">
-                            <img src="@context.User.FindFirst("photo")?.Value" alt="avatar" class="rounded-circle media-img-xs">
+                            <img src="@(context.User.FindFirst("photo")?.Value is { Length: > 0 } photo ? photo : "images/photoDefault.jpg")" alt="avatar" class="rounded-circle media-img-xs" onerror="this.onerror=null;this.src='/images/photoDefault.jpg'">
                         </div>
                         <div class="text-start">
                             <div class="d-flex align-items-center gap-1">

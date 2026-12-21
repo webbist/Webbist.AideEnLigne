@@ -38,6 +38,12 @@ public class UserViewModel
     /// Gets or sets the URL of the user's profile photo, if available.
     /// </summary>
     public string Photo { get; set; }
+
+    /// <summary>
+    /// Gets the photo to display: the user's photo, or the default photo when none is set.
+    /// </summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public string PhotoOrDefault => string.IsNullOrWhiteSpace(Photo) ? Authentication.AfterLoginProcessor.DefaultPhoto : Photo;
     
     /// <summary>
     /// Gets or sets the club to which the user is affiliated.
