@@ -270,7 +270,7 @@ namespace Webbist.AideEnLigne.Services.Notifications
                 })));
             }
 
-            if (updatedAnswer.ModifiedBy != author.Id && author.NotificationPreference.NotifyOnMyQuestionOrAnswerModifiedByAdmin)
+            if (updatedAnswer.ModifiedBy != author.Id && (author.NotificationPreference?.NotifyOnMyQuestionOrAnswerModifiedByAdmin ?? false))
             {
                 emailTasks.Add(SendEmailAsync(new EmailRequest
                 {
@@ -324,7 +324,7 @@ namespace Webbist.AideEnLigne.Services.Notifications
                 }))
                 .ToList();
 
-            if (author.NotificationPreference.NotifyOnAnswerPublishedOnMyQuestion && answer.UserId != author.Id)
+            if ((author.NotificationPreference?.NotifyOnAnswerPublishedOnMyQuestion ?? false) && answer.UserId != author.Id)
             {
                 emailTasks.Add(SendEmailAsync(new EmailRequest
                 {
