@@ -13,6 +13,7 @@
 // along with this program; if not, see <https://www.gnu.org/licenses/old-licenses/gpl-2.0.html>.
 
 using Webbist.AideEnLigne.UI.Blazor.Configuration;
+using Webbist.AideEnLigne.UI.Blazor.HttpClients;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authentication.OpenIdConnect;
@@ -56,6 +57,8 @@ public static class AuthenticationExtensions
     /// <returns>Le même constructeur, pour le chaînage.</returns>
     public static WebApplicationBuilder AddPlatformAuthentication(this WebApplicationBuilder builder)
     {
+        builder.Services.AddSingleton(TimeProvider.System);
+        builder.Services.AddSingleton<RoleRefresher>();
         builder.Services.AddCascadingAuthenticationState();
         builder.Services.AddScoped<AuthenticationStateProvider, ServerAuthenticationStateProvider>();
 
@@ -68,6 +71,17 @@ public static class AuthenticationExtensions
                 options.LoginPath = SignInPath;
                 options.AccessDeniedPath = AccessDeniedPath;
                 ConfigureHostCookie(options.Cookie, "__Host-ael.auth");
+                options.Events.OnValidatePrincipal = async context =>
+                {
+                    var services = context.HttpContext.RequestServices;
+                    var refreshed = await services.GetRequiredService<RoleRefresher>()
+                        .RefreshAsync(context.Principal, services.GetRequiredService<UserHttpClient>());
+                    if (refreshed != null)
+                    {
+                        context.ReplacePrincipal(refreshed);
+                        context.ShouldRenew = true;
+                    }
+                };
             })
             .AddCookie(ExternalScheme, options =>
             {

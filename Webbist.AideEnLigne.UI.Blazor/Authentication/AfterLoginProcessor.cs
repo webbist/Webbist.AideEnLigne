@@ -161,12 +161,20 @@ public sealed class AfterLoginProcessor(
             new(ClaimTypes.Email, email),
             new(PhotoClaimType, !string.IsNullOrWhiteSpace(club.PhotoUrl) ? club.PhotoUrl : DefaultPhoto),
             new(ClubClaimType, club.ClubName),
-            new(ClaimTypes.Role, role.ToString())
-        };
+                };
 
-        if (role == Role.Admin)
-            claims.Add(new Claim(ClaimTypes.Role, Role.User.ToString()));
+                claims.AddRange(RolesFor(role).Select(r => new Claim(ClaimTypes.Role, r)));
 
-        return new ClaimsPrincipal(new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme));
-    }
+                return new ClaimsPrincipal(new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme));
+            }
+
+            /// <summary>
+            /// Noms de rôle portés par l'identité : un administrateur est aussi un utilisateur.
+            /// </summary>
+            internal static IEnumerable<string> RolesFor(Role role)
+            {
+                yield return role.ToString();
+                if (role == Role.Admin)
+                    yield return Role.User.ToString();
+            }
 }
